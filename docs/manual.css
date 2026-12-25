@@ -1,0 +1,877 @@
+/*
+ * El manual de Xpress Suite. Dentro de la app se pone los colores de su tema (manual.js); abierto suelto, los de aquí.
+ * Nada viene de Internet: se lee igual sin conexión.
+ */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --border: #e5e5e5;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --sidebar: #fafafa;
+  --st-copy: #2563eb;
+  --st-pause: #a16207;
+  --st-full: #c2410c;
+  --st-queued: #0e7490;
+  --st-off: #64748b;
+  --st-error: #c62828;
+  --st-done: #15803d;
+  --soft: color-mix(in srgb, var(--foreground) 80%, var(--background));
+  --tint: color-mix(in srgb, var(--primary) 7%, var(--background));
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #141414;
+  --muted: #1f1f1f;
+  --muted-foreground: #a1a1a1;
+  --border: #262626;
+  --primary: #fafafa;
+  --primary-foreground: #171717;
+  --sidebar: #111111;
+  --st-copy: #5b9bff;
+  --st-pause: #facc15;
+  --st-full: #fb923c;
+  --st-queued: #22d3ee;
+  --st-off: #94a3b8;
+  --st-error: #f87171;
+  --st-done: #4ade80;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font:
+    15px/1.7 ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Los dibujos que usan los demás: el atributo solo no esconde un svg. */
+svg[hidden] {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--primary) 60%, transparent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--muted-foreground) 40%, transparent) content-box;
+}
+
+/* ─── El índice de la izquierda ─── */
+
+.index {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  border-right: 1px solid var(--border);
+  background: var(--sidebar);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 18px 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* La marca: es la de Mark.tsx. */
+.brand svg,
+.hero > svg {
+  stroke-width: 0.8;
+}
+
+.brand svg {
+  width: 22px;
+  height: 22px;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted-foreground);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.brand span {
+  line-height: 1.25;
+}
+
+.search {
+  position: relative;
+  margin: 0 12px 8px;
+}
+
+.search svg {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  translate: 0 -50%;
+  color: var(--muted-foreground);
+}
+
+.search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px 0 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}
+
+.search input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.chapters {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 8px 20px;
+}
+
+.chapters h2 {
+  padding: 14px 10px 4px;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  font-size: 11.5px;
+}
+
+.chapters a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  color: var(--soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.chapters a svg {
+  color: var(--muted-foreground);
+}
+
+.chapters a:hover {
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.chapters a[aria-current] {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.chapters a[aria-current] svg {
+  color: inherit;
+}
+
+/* Lo encontrado al buscar. */
+.found a {
+  display: block;
+  padding: 7px 10px;
+}
+
+.found b {
+  display: block;
+  font-weight: 500;
+}
+
+.found small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+mark {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--st-pause) 30%, transparent);
+  color: inherit;
+}
+
+.found p {
+  padding: 14px 10px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+/* ─── Un capítulo ─── */
+
+main {
+  min-width: 0;
+  padding: 0 40px;
+}
+
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 780px) 190px;
+  justify-content: center;
+  gap: 0 56px;
+  padding: 52px 0 40px;
+}
+
+.js article:not(.is-open) {
+  display: none;
+}
+
+.js article.is-open > .text {
+  animation: enter 0.25s ease-out;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.text > * + * {
+  margin-top: 16px;
+}
+
+.text .crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.text h1 {
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.text .lead {
+  color: var(--muted-foreground);
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.text h2 {
+  margin-top: 48px;
+  padding-top: 4px;
+  font-weight: 650;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 20px;
+}
+
+.text h3 {
+  margin-top: 28px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.text h2 + *,
+.text h3 + * {
+  margin-top: 10px;
+}
+
+.text p,
+.text li {
+  color: var(--soft);
+  text-wrap: pretty;
+}
+
+.text strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.text a:not(.card, .button, .next a) {
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.text a:not(.card, .button):hover {
+  color: var(--foreground);
+  text-decoration-color: currentColor;
+}
+
+.text ul {
+  padding-left: 20px;
+}
+
+.text li + li {
+  margin-top: 6px;
+}
+
+.text li::marker {
+  color: var(--muted-foreground);
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.87em;
+  overflow-wrap: anywhere;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Pasos numerados. */
+.steps {
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.steps > li {
+  position: relative;
+  padding: 0 0 18px 42px;
+  counter-increment: step;
+}
+
+.steps > li + li {
+  margin-top: 0;
+}
+
+.steps > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: 13px;
+  content: counter(step);
+}
+
+.steps > li:not(:last-child)::after {
+  position: absolute;
+  top: 32px;
+  bottom: 6px;
+  left: 13px;
+  width: 1px;
+  background: var(--border);
+  content: '';
+}
+
+.steps > li > strong:first-child {
+  display: block;
+}
+
+/* Avisos. */
+.note {
+  display: flex;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.note > svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  color: var(--st-copy);
+}
+
+.note.tip > svg {
+  color: var(--st-done);
+}
+
+.note.warn > svg {
+  color: var(--st-full);
+}
+
+/* Tarjetas. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: block;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  text-decoration: none;
+}
+
+.card b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+
+.card b svg {
+  color: var(--muted-foreground);
+}
+
+.card span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+a.card {
+  transition: border-color 0.15s;
+}
+
+a.card:hover {
+  border-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+}
+
+/* Tablas. */
+.table {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-weight: 500;
+  font-size: 12.5px;
+}
+
+td {
+  border-top: 1px solid var(--border);
+  color: var(--soft);
+}
+
+td:first-child {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.keys td:first-child {
+  width: 210px;
+  white-space: nowrap;
+}
+
+/* El color de un estado, como en la app. */
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+/* Capturas. */
+figure {
+  margin-top: 24px !important;
+}
+
+figure button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--muted);
+  cursor: zoom-in;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:root:not(.dark) .at-night,
+:root.dark .at-day {
+  display: none !important;
+}
+
+figcaption {
+  margin-top: 9px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  text-align: center;
+}
+
+dialog {
+  max-width: 96vw;
+  max-height: 96vh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+  cursor: zoom-out;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.75);
+}
+
+dialog img {
+  display: block;
+  max-width: 96vw;
+  max-height: 96vh;
+}
+
+/* Preguntas. */
+details {
+  border-bottom: 1px solid var(--border);
+}
+
+.text details + details {
+  margin-top: 0;
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border: solid var(--muted-foreground);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+  transition: rotate 0.15s;
+  content: '';
+}
+
+details[open] summary::after {
+  rotate: 225deg;
+}
+
+details > :not(summary) {
+  padding-bottom: 14px;
+}
+
+/* En esta página. */
+.toc {
+  position: sticky;
+  top: 52px;
+  align-self: start;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.toc b {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.toc a {
+  display: block;
+  padding: 4px 0 4px 12px;
+  border-left: 1px solid var(--border);
+  color: var(--muted-foreground);
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.toc a:hover,
+.toc a[aria-current] {
+  color: var(--foreground);
+}
+
+.toc a[aria-current] {
+  border-left-color: var(--foreground);
+}
+
+/* El capítulo de antes y el de después: solo su nombre y la flecha, que se mueve hacia donde lleva. */
+.next {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 56px !important;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.next a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  color: var(--muted-foreground);
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.next a:hover {
+  color: var(--foreground);
+}
+
+.next svg {
+  width: 16px;
+  height: 16px;
+  transition: translate 0.15s;
+}
+
+.next .back svg {
+  scale: -1 1;
+}
+
+.next .back:hover svg {
+  translate: -3px 0;
+}
+
+.next .on {
+  margin-left: auto;
+}
+
+.next .on:hover svg {
+  translate: 3px 0;
+}
+
+/* ─── La portada ─── */
+
+article.cover {
+  grid-template-columns: minmax(0, 960px);
+}
+
+.hero {
+  padding: 24px 0 8px;
+}
+
+.hero > svg {
+  width: 72px;
+  height: 72px;
+}
+
+.hero h1 {
+  margin-top: 22px;
+  font-size: clamp(34px, 5vw, 48px);
+}
+
+.hero .lead {
+  max-width: 600px;
+  margin-top: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--muted);
+}
+
+.button.main {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.button.main:hover {
+  opacity: 0.88;
+}
+
+/* ─── Ventanas estrechas ─── */
+
+@media (max-width: 1180px) {
+  article {
+    grid-template-columns: minmax(0, 780px);
+  }
+
+  .toc {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    display: block;
+  }
+
+  .index {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chapters {
+    max-height: 38vh;
+  }
+
+  main {
+    padding: 0 18px;
+  }
+
+  article {
+    padding-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* En papel, o en PDF, sale entero. */
+@media print {
+  body {
+    display: block;
+  }
+
+  .index,
+  .toc,
+  .next {
+    display: none;
+  }
+
+  .js article:not(.is-open) {
+    display: block;
+  }
+
+  article {
+    display: block;
+    break-before: page;
+  }
+
+  figure,
+  .note,
+  .card,
+  tr {
+    break-inside: avoid;
+  }
+}

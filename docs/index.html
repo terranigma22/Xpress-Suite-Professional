@@ -1,0 +1,2720 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manual de Xpress Suite</title>
+    <link rel="stylesheet" href="manual.css" />
+    <link rel="stylesheet" href="day.css" />
+  </head>
+  <body>
+    <svg hidden>
+      <symbol id="i-memory" viewBox="0 0 24 24">
+        <rect x="6" y="9" width="12" height="13" rx="2" />
+        <path d="M8 9V3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v6" />
+        <path d="M11 5.5h.01M13.5 5.5h.01" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          transform="scale(1.5)"
+          d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"
+        />
+      </symbol>
+      <symbol id="i-lightbulb" viewBox="0 0 24 24">
+        <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+        <path d="M9 18h6" />
+        <path d="M10 22h4" />
+      </symbol>
+      <symbol id="i-triangle-exclamation-point" viewBox="0 0 24 24">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4" />
+        <path d="M12 8h.01" />
+      </symbol>
+      <symbol id="i-clapperboard" viewBox="0 0 24 24">
+        <path d="m12.296 3.464 3.02 3.956" />
+        <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+        <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <path d="m6.18 5.276 3.1 3.899" />
+      </symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24">
+        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+        <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
+      </symbol>
+      <symbol id="i-log-in" viewBox="0 0 24 24">
+        <path d="m10 17 5-5-5-5" />
+        <path d="M15 12H3" />
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+      </symbol>
+      <symbol id="i-app-window" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="M14 4v4" />
+        <path d="M18 4v4" />
+        <path d="M2 8h20" />
+      </symbol>
+      <symbol id="i-layout-dashboard" viewBox="0 0 24 24">
+        <rect width="7" height="9" x="3" y="3" rx="1" />
+        <rect width="7" height="5" x="14" y="3" rx="1" />
+        <rect width="7" height="9" x="14" y="12" rx="1" />
+        <rect width="7" height="5" x="3" y="16" rx="1" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </symbol>
+      <symbol id="i-hard-drive" viewBox="0 0 24 24">
+        <path d="M10 16h.01" />
+        <path
+          d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+        />
+        <path d="M21.946 12.013H2.054" />
+        <path d="M6 16h.01" />
+      </symbol>
+      <symbol id="i-folder-tree" viewBox="0 0 24 24">
+        <path d="M20 10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2.5a1 1 0 0 1-.8-.4l-.9-1.2A1 1 0 0 0 15 3h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" />
+        <path d="M20 21a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1h-2.9a1 1 0 0 1-.88-.55l-.42-.85a1 1 0 0 0-.92-.6H13a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1Z" />
+        <path d="M3 5a2 2 0 0 0 2 2h3" />
+        <path d="M3 3v13a2 2 0 0 0 2 2h3" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </symbol>
+      <symbol id="i-list-end" viewBox="0 0 24 24">
+        <path d="M16 5H3" />
+        <path d="M16 12H3" />
+        <path d="M9 19H3" />
+        <path d="m16 16-3 3 3 3" />
+        <path d="M21 5v12a2 2 0 0 1-2 2h-6" />
+      </symbol>
+      <symbol id="i-regex" viewBox="0 0 24 24">
+        <path d="M17 3v10" />
+        <path d="m12.67 5.5 8.66 5" />
+        <path d="m12.67 10.5 8.66-5" />
+        <rect width="6" height="6" x="3" y="15" rx="2" />
+      </symbol>
+      <symbol id="i-badge-dollar-sign" viewBox="0 0 24 24">
+        <path
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76"
+        />
+        <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+        <path d="M12 18V6" />
+      </symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24">
+        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+      </symbol>
+      <symbol id="i-contact-round" viewBox="0 0 24 24">
+        <path d="M16 2v2" />
+        <path d="M17.915 21a6 6 0 1 0-12 0" />
+        <path d="M8 2v2" />
+        <circle cx="12" cy="11" r="4" />
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+      </symbol>
+      <symbol id="i-chart-column" viewBox="0 0 24 24">
+        <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+        <path d="M18 17V9" />
+        <path d="M13 17V5" />
+        <path d="M8 17v-3" />
+      </symbol>
+      <symbol id="i-shield-alert" viewBox="0 0 24 24">
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+        />
+        <path d="M12 8v4" />
+        <path d="M12 16h.01" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+        <circle cx="9" cy="7" r="4" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path
+          d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+        />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-smartphone" viewBox="0 0 24 24">
+        <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+        <path d="M12 18h.01" />
+      </symbol>
+      <symbol id="i-archive-restore" viewBox="0 0 24 24">
+        <path d="M12 13v8" />
+        <path d="M20 8v11a2 2 0 0 1-2 2h-2" />
+        <path d="M4 8v11a2 2 0 0 0 2 2h2" />
+        <path d="m9 16 3-3 3 3" />
+        <rect x="2" y="3" width="20" height="5" rx="1" />
+      </symbol>
+      <symbol id="i-key-round" viewBox="0 0 24 24">
+        <path
+          d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"
+        />
+        <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+      </symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24">
+        <path d="M10 8h.01" />
+        <path d="M12 12h.01" />
+        <path d="M14 8h.01" />
+        <path d="M16 12h.01" />
+        <path d="M18 8h.01" />
+        <path d="M6 8h.01" />
+        <path d="M7 16h10" />
+        <path d="M8 12h.01" />
+        <rect width="20" height="16" x="2" y="4" rx="2" />
+      </symbol>
+      <symbol id="i-life-buoy" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m4.93 4.93 4.24 4.24" />
+        <path d="m14.83 9.17 4.24-4.24" />
+        <path d="m14.83 14.83 4.24 4.24" />
+        <path d="m9.17 14.83-4.24 4.24" />
+        <circle cx="12" cy="12" r="4" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+      <symbol id="i-panel-left" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+      </symbol>
+      <symbol id="i-server" viewBox="0 0 24 24">
+        <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+        <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+        <line x1="6" x2="6.01" y1="6" y2="6" />
+        <line x1="6" x2="6.01" y1="18" y2="18" />
+      </symbol>
+      <symbol id="i-cog" viewBox="0 0 24 24">
+        <path d="M11 10.27 7 3.34" />
+        <path d="m11 13.73-4 6.93" />
+        <path d="M12 22v-2" />
+        <path d="M12 2v2" />
+        <path d="M14 12h8" />
+        <path d="m17 20.66-1-1.73" />
+        <path d="m17 3.34-1 1.73" />
+        <path d="M2 12h2" />
+        <path d="m20.66 17-1.73-1" />
+        <path d="m20.66 7-1.73 1" />
+        <path d="m3.34 17 1.73-1" />
+        <path d="m3.34 7 1.73 1" />
+        <circle cx="12" cy="12" r="2" />
+        <circle cx="12" cy="12" r="8" />
+      </symbol>
+      <symbol id="i-memory-stick" viewBox="0 0 24 24">
+        <path d="M12 12v-2" />
+        <path d="M12 18v-2" />
+        <path d="M16 12v-2" />
+        <path d="M16 18v-2" />
+        <path d="M2 11h1.5" />
+        <path d="M20 18v-2" />
+        <path d="M20.5 11H22" />
+        <path d="M4 18v-2" />
+        <path d="M8 12v-2" />
+        <path d="M8 18v-2" />
+        <rect x="2" y="6" width="20" height="10" rx="2" />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 24 24">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M3 5h.01" />
+        <path d="M3 12h.01" />
+        <path d="M3 19h.01" />
+        <path d="M8 5h13" />
+        <path d="M8 12h13" />
+        <path d="M8 19h13" />
+      </symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-arrow-up-down" viewBox="0 0 24 24">
+        <path d="m21 16-4 4-4-4" />
+        <path d="M17 20V4" />
+        <path d="m3 8 4-4 4 4" />
+        <path d="M7 4v16" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"
+        />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+      </symbol>
+      <symbol id="i-rows-3" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M21 9H3" />
+        <path d="M21 15H3" />
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+        <path d="M20.7 3.3 9.34 14.66" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <rect x="14" y="3" width="5" height="18" rx="1" />
+        <rect x="5" y="3" width="5" height="18" rx="1" />
+      </symbol>
+      <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+      <symbol id="i-copy-plus" viewBox="0 0 24 24">
+        <line x1="15" x2="15" y1="12" y2="18" />
+        <line x1="12" x2="18" y1="15" y2="15" />
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </symbol>
+      <symbol id="i-list-video" viewBox="0 0 24 24">
+        <path d="M21 5H3" />
+        <path d="M10 12H3" />
+        <path d="M10 19H3" />
+        <path d="M15 12.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1-1.517-.86z" />
+      </symbol>
+      <symbol id="i-arrow-left-right" viewBox="0 0 24 24">
+        <path d="M8 3 4 7l4 4" />
+        <path d="M4 7h16" />
+        <path d="m16 21 4-4-4-4" />
+        <path d="M20 17H4" />
+      </symbol>
+      <symbol id="i-banknote" viewBox="0 0 24 24">
+        <rect width="20" height="12" x="2" y="6" rx="2" />
+        <circle cx="12" cy="12" r="2" />
+        <path d="M6 12h.01M18 12h.01" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-circle-dollar-sign" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+        <path d="M12 18V6" />
+      </symbol>
+      <symbol id="i-mouse-pointer-2" viewBox="0 0 24 24">
+        <path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z" />
+      </symbol>
+      <symbol id="i-skip-back" viewBox="0 0 24 24">
+        <path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z" />
+        <path d="M3 20V4" />
+      </symbol>
+      <symbol id="i-skip-forward" viewBox="0 0 24 24">
+        <path d="M21 4v16" />
+        <path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      </symbol>
+      <symbol id="i-circle-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24">
+        <path
+          d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"
+        />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+      <symbol id="i-hand-coins" viewBox="0 0 24 24">
+        <path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" />
+        <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" />
+        <path d="m2 16 6 6" />
+        <circle cx="16" cy="9" r="2.9" />
+        <circle cx="6" cy="5" r="3" />
+      </symbol>
+    </svg>
+
+    <aside class="index">
+      <a class="brand" href="#cover"
+        ><svg viewBox="2.5 2.5 19 19" aria-hidden="true" stroke-width="0.8">
+          <path
+            transform="translate(0.0 -5.35)"
+            d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"
+          />
+          <path
+            transform="translate(5.35 0.0)"
+            d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"
+          />
+          <path
+            transform="translate(0.0 5.35)"
+            d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"
+          />
+          <path
+            transform="translate(-5.35 0.0)"
+            d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"
+          /></svg
+        ><span>Xpress Suite<small>Manual</small></span></a
+      >
+      <label class="search"
+        ><svg aria-hidden="true"><use href="#i-search" /></svg
+        ><input type="search" placeholder="Buscar en el manual" aria-label="Buscar en el manual"
+      /></label>
+      <div class="chapters">
+        <nav aria-label="Capítulos">
+          <h2>Empezar</h2>
+          <a href="#day"
+            ><svg aria-hidden="true"><use href="#i-clapperboard" /></svg>Un día con la suite</a
+          >
+          <a href="#start"
+            ><svg aria-hidden="true"><use href="#i-rocket" /></svg>Primeros pasos</a
+          >
+          <a href="#enter"
+            ><svg aria-hidden="true"><use href="#i-log-in" /></svg>Entrar y los turnos</a
+          >
+          <a href="#window"
+            ><svg aria-hidden="true"><use href="#i-app-window" /></svg>La ventana</a
+          >
+          <h2>Trabajar</h2>
+          <a href="#home"
+            ><svg aria-hidden="true"><use href="#i-layout-dashboard" /></svg>Inicio</a
+          >
+          <a href="#copy"
+            ><svg aria-hidden="true"><use href="#i-copy" /></svg>Copiar</a
+          >
+          <a href="#device"
+            ><svg aria-hidden="true"><use href="#i-hard-drive" /></svg>Dentro de un dispositivo</a
+          >
+          <a href="#explorer"
+            ><svg aria-hidden="true"><use href="#i-folder-tree" /></svg>Explorador</a
+          >
+          <a href="#search"
+            ><svg aria-hidden="true"><use href="#i-search" /></svg>Buscador</a
+          >
+          <a href="#continue"
+            ><svg aria-hidden="true"><use href="#i-list-end" /></svg>Continuar</a
+          >
+          <a href="#patterns"
+            ><svg aria-hidden="true"><use href="#i-regex" /></svg>Patrones</a
+          >
+          <a href="#convert"
+            ><svg aria-hidden="true"><use href="#i-clapperboard" /></svg>Convertir</a
+          >
+          <h2>El negocio</h2>
+          <a href="#prices"
+            ><svg aria-hidden="true"><use href="#i-badge-dollar-sign" /></svg>Cobrar y tarifas</a
+          >
+          <a href="#cash"
+            ><svg aria-hidden="true"><use href="#i-wallet" /></svg>Caja</a
+          >
+          <a href="#clients"
+            ><svg aria-hidden="true"><use href="#i-contact-round" /></svg>Clientes</a
+          >
+          <a href="#stats"
+            ><svg aria-hidden="true"><use href="#i-chart-column" /></svg>Estadísticas</a
+          >
+          <a href="#watch"
+            ><svg aria-hidden="true"><use href="#i-shield-alert" /></svg>Vigilancia</a
+          >
+          <a href="#users"
+            ><svg aria-hidden="true"><use href="#i-users" /></svg>Usuarios y turnos</a
+          >
+          <h2>A tu medida</h2>
+          <a href="#settings"
+            ><svg aria-hidden="true"><use href="#i-settings" /></svg>Ajustes</a
+          >
+          <a href="#page"
+            ><svg aria-hidden="true"><use href="#i-smartphone" /></svg>Página para clientes</a
+          >
+          <a href="#telegram"
+            ><svg aria-hidden="true"><use href="#i-send" /></svg>Telegram</a
+          >
+          <a href="#backups"
+            ><svg aria-hidden="true"><use href="#i-archive-restore" /></svg>Copias de seguridad</a
+          >
+          <a href="#license"
+            ><svg aria-hidden="true"><use href="#i-key-round" /></svg>Licencia</a
+          >
+          <h2>Consultar</h2>
+          <a href="#keys"
+            ><svg aria-hidden="true"><use href="#i-keyboard" /></svg>Atajos</a
+          >
+          <a href="#faq"
+            ><svg aria-hidden="true"><use href="#i-life-buoy" /></svg>Preguntas y problemas</a
+          >
+        </nav>
+        <div class="found" aria-live="polite" hidden></div>
+      </div>
+    </aside>
+
+    <main>
+      <article id="cover" class="cover" data-name="Portada">
+        <div class="text">
+          <header class="hero">
+            <svg viewBox="2.5 2.5 19 19" aria-hidden="true" stroke-width="0.8">
+              <path
+                transform="translate(0.0 -5.35)"
+                d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"
+              />
+              <path
+                transform="translate(5.35 0.0)"
+                d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"
+              />
+              <path
+                transform="translate(0.0 5.35)"
+                d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"
+              />
+              <path
+                transform="translate(-5.35 0.0)"
+                d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"
+              />
+            </svg>
+            <h1>Todo lo que hace Xpress Suite</h1>
+            <p class="lead">
+              Copiar, convertir, cobrar y saber cómo va el negocio, en una sola app. Aquí está explicado con las mismas palabras que ves en la
+              pantalla.
+            </p>
+            <div class="actions">
+              <a class="button main" href="#start"
+                >Empezar por el principio <svg aria-hidden="true"><use href="#i-arrow-right" /></svg
+              ></a>
+              <a class="button" href="#day"
+                ><svg aria-hidden="true"><use href="#i-play" /></svg>Ver un día con la suite</a
+              >
+              <a class="button" href="#keys"
+                ><svg aria-hidden="true"><use href="#i-keyboard" /></svg>Atajos</a
+              >
+            </div>
+          </header>
+          <h2>Lo principal</h2>
+          <div class="cards">
+            <a class="card" href="#copy"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-copy" /></svg>Copiar</b
+              ><span>A muchos dispositivos a la vez, y sigue sola si algo se corta.</span></a
+            >
+            <a class="card" href="#explorer"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-folder-tree" /></svg>Explorador</b
+              ><span>Hasta cuatro carpetas a la vez, de cualquier disco.</span></a
+            >
+            <a class="card" href="#continue"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-list-end" /></svg>Continuar</b
+              ><span>Lo que sigue de cada serie, por capítulos, GB o dinero.</span></a
+            >
+            <a class="card" href="#convert"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-clapperboard" /></svg>Convertir</b
+              ><span>Videos que lee cualquier televisor.</span></a
+            >
+            <a class="card" href="#prices"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-badge-dollar-sign" /></svg>Cobrar y tarifas</b
+              ><span>Ocho formas de cobrar. El precio sale solo.</span></a
+            >
+            <a class="card" href="#stats"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-chart-column" /></svg>Estadísticas</b
+              ><span>Qué se pide, cuándo, y reportes para llevar.</span></a
+            >
+          </div>
+          <h2>Lo que más se busca</h2>
+          <div class="cards">
+            <a class="card" href="#users"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-users" /></svg>Que trabaje conmigo otra persona</b
+              ></a
+            >
+            <a class="card" href="#prices-las-formas-de-cobrar"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-badge-dollar-sign" /></svg>Cobrar de otra manera</b
+              ></a
+            >
+            <a class="card" href="#settings-proteger-un-disco"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-hard-drive" /></svg>Que nadie borre mi catálogo</b
+              ></a
+            >
+            <a class="card" href="#page"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-smartphone" /></svg>Que el cliente vea su copia en el móvil</b
+              ></a
+            >
+            <a class="card" href="#license"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-key-round" /></svg>Pedir o cargar la licencia</b
+              ></a
+            >
+            <a class="card" href="#faq"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-life-buoy" /></svg>Arreglar algo que falla</b
+              ></a
+            >
+          </div>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img class="at-day" src="img/copiar-c.webp" alt="Copiar: el centro de la suite." width="1800" height="1125" loading="lazy" />
+              <img class="at-night" src="img/copiar-n.webp" alt="Copiar: el centro de la suite." width="1800" height="1125" loading="lazy" />
+            </button>
+            <figcaption>Copiar: el centro de la suite.</figcaption>
+          </figure>
+          <h2 id="cover-motor">El motor, abierto para todos</h2>
+          <p>
+            Por dentro, la suite copia, convierte, busca y vigila los dispositivos con Xpress Engine. Es gratis y de código abierto, con licencia
+            Apache 2.0: cualquiera puede ver cómo está hecho o crear su propia app con él.
+          </p>
+          <div class="cards">
+            <a class="card" href="https://github.com/terranigma22/Xpress.Engine" target="_blank" rel="noopener"
+              ><b
+                ><svg aria-hidden="true"><use href="#i-github" /></svg>Xpress Engine en GitHub</b
+              ><span>El código, la documentación y las descargas.</span></a
+            >
+          </div>
+        </div>
+      </article>
+
+      <article id="day" data-name="Un día con la suite">
+        <div class="text">
+          <p class="crumb">Empezar</p>
+          <h1>Un día con la suite</h1>
+          <p class="lead">Desde que Luis abre hasta que Rosa revisa la caja. Es la suite en pequeño, con datos de ejemplo.</p>
+          <div class="day"></div>
+          <ol class="day-steps">
+            <li>
+              <time>08:00 a. m.</time> <b>Luis empieza el día</b>
+              <span
+                >Elige su nombre, pone su contraseña y abre su turno. Desde ahora, lo que copie y lo que cobre queda apuntado a su nombre.
+                <a href="#enter">Más en Entrar y los turnos</a></span
+              >
+            </li>
+            <li>
+              <time>08:12 a. m.</time> <b>Llega Marta con dos memorias</b>
+              <span
+                >Al enchufarlas salen solas en Copiar, y la suite ya sabe que son de Marta: no hay que buscar nada.
+                <a href="#clients">Más en Clientes</a></span
+              >
+            </li>
+            <li>
+              <time>08:13 a. m.</time> <b>La misma serie, a las dos a la vez</b>
+              <span
+                >Luis elige las dos y suelta la carpeta encima. Se lee una sola vez y se escribe en las dos. <a href="#copy">Más en Copiar</a></span
+              >
+            </li>
+            <li>
+              <time>08:14 a. m.</time> <b>Cobra sin esperar a que termine</b>
+              <span
+                >El precio salió solo, de la tarifa: 10 capítulos a $2. Un clic en el precio, y a la caja.
+                <a href="#prices">Más en Cobrar y tarifas</a></span
+              >
+            </li>
+            <li>
+              <time>09:40 a. m.</time> <b>«Ponme lo que sigue, tengo 20 pesos»</b>
+              <span
+                >Yoel no recuerda por dónde iba, pero la suite sí. Busca los capítulos que siguen y pone los que entran en ese dinero.
+                <a href="#continue">Más en Continuar</a></span
+              >
+            </li>
+            <li>
+              <time>10:25 a. m.</time> <b>Se sale una memoria a medias</b>
+              <span
+                >Solo se para esa; la otra sigue. Al volver a enchufarla, continúa por donde iba, sin tocar nada.
+                <a href="#copy-si-algo-se-corta">Si algo se corta</a></span
+              >
+            </li>
+            <li>
+              <time>11:30 a. m.</time> <b>Pedro se arrepiente de tres</b>
+              <span
+                >Luis los borra de la memoria. Como ya estaban cobrados, la suite dice cuánto hay que devolver.
+                <a href="#prices">Más en Cobrar y tarifas</a></span
+              >
+            </li>
+            <li>
+              <time>02:10 p. m.</time> <b>Carmen tiene un televisor viejo</b>
+              <span
+                >Sus videos no se ven ahí. Se convierten con el perfil «Cualquier televisor» y luego se copian, como los demás.
+                <a href="#convert">Más en Convertir</a></span
+              >
+            </li>
+            <li>
+              <time>04:45 p. m.</time> <b>Alguien copia por fuera</b>
+              <span
+                >Ocho ficheros entran en una memoria con el explorador del sistema, sin pasar por la app. Nadie los cobra, pero con licencia la suite
+                los apunta. <a href="#watch">Más en Vigilancia</a></span
+              >
+            </li>
+            <li>
+              <time>06:00 p. m.</time> <b>Luis cierra su turno</b>
+              <span>Cuenta el dinero de la caja y lo escribe. Debería haber $84, y hay $84: cuadra. <a href="#cash">Más en Caja</a></span>
+            </li>
+            <li>
+              <time>06:05 p. m.</time> <b>Rosa, la dueña, mira cómo fue</b>
+              <span
+                >En Inicio está el día entero: lo cobrado, cuántos pasaron y a qué hora, comparado con otros días.
+                <a href="#home">Más en Inicio</a></span
+              >
+            </li>
+            <li>
+              <time>06:06 p. m.</time> <b>Y ve lo que nadie cobró</b>
+              <span
+                >En Estadísticas › Visitas está cada memoria con lo que se llevó y lo que pagó. También los ocho ficheros de las 4:45 de la tarde.
+                <a href="#stats">Más en Estadísticas</a></span
+              >
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article id="start" data-name="Primeros pasos">
+        <div class="text">
+          <p class="crumb">Empezar</p>
+          <h1>Primeros pasos</h1>
+          <p class="lead">Instalar la suite, dejarla a tu gusto y hacer la primera copia. En diez minutos estás trabajando.</p>
+
+          <h2 id="start-instalar">Instalar</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Sistema</th>
+                <th>Cómo</th>
+              </tr>
+              <tr>
+                <td>Windows</td>
+                <td>
+                  Abre el instalador <code>.exe</code> y sigue los pasos. Pide permiso de administrador porque deja un servicio que arranca con el
+                  equipo.
+                </td>
+              </tr>
+              <tr>
+                <td>Mac</td>
+                <td>Abre el <code>.pkg</code>, sigue los pasos y escribe la contraseña del Mac cuando la pida.</td>
+              </tr>
+              <tr>
+                <td>Linux</td>
+                <td>
+                  Abre el paquete de tu sistema (<code>.deb</code> en Ubuntu, Debian o Mint; <code>.rpm</code> en Fedora) y escribe tu contraseña
+                  cuando la pida.
+                </td>
+              </tr>
+            </table>
+          </div>
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>
+              Si el sistema dice que no conoce la app: en Windows, «Más información» y «Ejecutar de todas formas»; en Mac, «Abrir igualmente» en
+              Ajustes del Sistema › Privacidad y seguridad.
+            </p>
+          </div>
+          <p>
+            Después abre <strong>Xpress Suite</strong> como cualquier otra app. No necesita Internet para nada: ni para entrar, ni para copiar, ni
+            para cobrar.
+          </p>
+
+          <h2 id="start-la-primera-vez">La primera vez</h2>
+          <ol class="steps">
+            <li>
+              <strong>¿Quién usa la app?</strong> «Solo yo» entra sin contraseña. «Un equipo» lleva usuarios, turnos y contraseñas. Se puede cambiar
+              después, en <a href="#users">Usuarios y turnos</a>.
+            </li>
+            <li><strong>Tu nombre y el del negocio</strong> El del negocio es opcional. Sale al entrar, en la barra lateral y en los reportes.</li>
+            <li>
+              <strong>Los códecs</strong> Solo hacen falta para <a href="#convert">convertir</a> y para cobrar por duración. Se pueden poner más
+              tarde.
+            </li>
+          </ol>
+
+          <h2 id="start-poner-los-codecs">Poner los códecs</h2>
+          <p>La suite convierte con FFmpeg, un programa gratuito que no viene en el instalador para que este no pese.</p>
+          <ol class="steps">
+            <li><strong>Descárgalo</strong> Está en <code>ffmpeg.org</code>, en su apartado de descargas. Elige el de tu sistema.</li>
+            <li><strong>Descomprímelo</strong> Dentro tienen que estar <code>ffmpeg</code> y <code>ffprobe</code>. Hacen falta los dos.</li>
+            <li>
+              <strong>Dile a la suite dónde está</strong> En <strong>Ajustes › Convertir</strong>, pulsa «Poner los códecs…» y elige esa carpeta. La
+              app se queda con lo que necesita: después puedes borrar la descarga.
+            </li>
+          </ol>
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>En Linux es más fácil: instala <code>ffmpeg</code> desde la tienda de programas de tu sistema y la suite lo encuentra sola.</p>
+          </div>
+
+          <h2 id="start-tu-primera-copia">Tu primera copia</h2>
+          <ol class="steps">
+            <li><strong>Conecta una memoria o un disco</strong> Aparece solo en <a href="#copy">Copiar</a>.</li>
+            <li><strong>Arrastra encima lo que quieras</strong> Ficheros o carpetas, desde el explorador de tu sistema o desde el de la suite.</li>
+            <li>
+              <strong>Ponle precio</strong> En <a href="#prices">Caja › Tarifas</a> dices cuánto cuesta. Desde entonces, cada copia sale con lo que
+              hay que cobrar.
+            </li>
+          </ol>
+          <div class="note warn">
+            <svg aria-hidden="true"><use href="#i-triangle-exclamation-point" /></svg>
+            <p>Antes de sacar una memoria, espera a que ponga «Terminado» y expúlsala desde tu sistema.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="enter" data-name="Entrar y los turnos">
+        <div class="text">
+          <p class="crumb">Empezar</p>
+          <h1>Entrar y los turnos</h1>
+          <p class="lead">Quién está usando la app, y a quién se le apunta lo que se hace.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/entrar-c.webp"
+                alt="La entrada: cada persona elige su nombre. Abajo se ve cómo van las copias, sin tener que entrar."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/entrar-n.webp"
+                alt="La entrada: cada persona elige su nombre. Abajo se ve cómo van las copias, sin tener que entrar."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>La entrada: cada persona elige su nombre. Abajo se ve cómo van las copias, sin tener que entrar.</figcaption>
+          </figure>
+
+          <h2 id="enter-entrar">Entrar</h2>
+          <p>Elige tu nombre y escribe tu contraseña. Tras cinco contraseñas equivocadas hay que esperar 30 segundos.</p>
+          <p>Si trabajas solo, la app se abre directamente, sin preguntar nada.</p>
+
+          <h2 id="enter-el-turno">El turno</h2>
+          <p>
+            Lo que se copia y se cobra se apunta en el turno abierto. Al entrar, un trabajador abre el suyo. También puede «Entrar solo a mirar»: ve
+            cómo va todo, pero sin turno no se copia, ni se borra, ni se cobra.
+          </p>
+          <ul>
+            <li><strong>Un administrador no necesita turno.</strong> Lo que hace se apunta a su nombre.</li>
+            <li>
+              <strong>Solo hay un turno abierto a la vez.</strong> Si otro dejó el suyo, la app lo dice y ofrece cerrarlo. Lo que se esté copiando
+              sigue.
+            </li>
+          </ul>
+
+          <h2 id="enter-cerrar-el-turno">Cerrar el turno</h2>
+          <p>
+            Pulsa tu nombre, arriba a la izquierda, y «Cerrar mi turno». La app dice cuánto debería haber en la caja; cuentas el dinero, lo escribes y
+            te dice si cuadra. Se guarda un <strong>resumen de tu turno</strong>, en <code>Documentos › Xpress Suite › Turnos</code>, y sales a la
+            entrada.
+          </p>
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>¿Lo cerraste sin querer? Al volver a entrar sale «Recuperar mi turno». Vale durante 12 horas, mientras nadie abra otro.</p>
+          </div>
+
+          <h2 id="enter-cambiar-de-persona-sin-parar-nada">Cambiar de persona sin parar nada</h2>
+          <p>En el mismo menú, «Cambiar de usuario» vuelve a la entrada. Las copias y las conversiones siguen por detrás.</p>
+        </div>
+      </article>
+
+      <article id="window" data-name="La ventana">
+        <div class="text">
+          <p class="crumb">Empezar</p>
+          <h1>La ventana</h1>
+          <p class="lead">Dónde está cada cosa, y lo que nunca se pierde de vista.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/inicio-c.webp"
+                alt="Inicio, con la barra lateral a la izquierda y el pie abajo."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/inicio-n.webp"
+                alt="Inicio, con la barra lateral a la izquierda y el pie abajo."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Inicio, con la barra lateral a la izquierda y el pie abajo.</figcaption>
+          </figure>
+
+          <h2 id="window-la-barra-lateral">La barra lateral</h2>
+          <p>
+            Las secciones de trabajo arriba y las de control abajo. El botón de arriba la ensancha para ver los nombres o la deja solo con los iconos;
+            así, el nombre sale al pasar el ratón. En una ventana muy estrecha van siempre solo los iconos. Cada persona ve solo lo que puede usar.
+          </p>
+          <p>Abajo del todo, dos luces dicen si el <strong>servicio</strong> y el <strong>motor</strong> de copia están en marcha.</p>
+
+          <h2 id="window-el-pie">El pie</h2>
+          <p>Se ve desde cualquier sección, de izquierda a derecha:</p>
+          <ul>
+            <li>cuántos dispositivos están copiando, a qué velocidad y cuánto llevan;</li>
+            <li>cuántos videos hay en la cola de <a href="#convert">Convertir</a>;</li>
+            <li>el reloj de arena, con lo que se hará <a href="#window-al-terminar">al terminar todo</a>;</li>
+            <li>la memoria que usa la app, la de la copia y la del equipo;</li>
+            <li>lo cobrado. El administrador ve también cuánto falta para la <a href="#cash">meta</a>;</li>
+            <li>la hora; al pasar el ratón, el día y el uso horario.</li>
+          </ul>
+          <p>En una ventana estrecha, de la memoria sale solo la del equipo; las otras, al pasar el ratón por ella.</p>
+          <p>
+            La versión de la app está siempre arriba, en el título de la ventana. Dila cuando pidas ayuda. En Windows, su icono abre la carpeta donde
+            está instalada.
+          </p>
+
+          <h2 id="window-al-terminar">Al terminar todo</h2>
+          <p>
+            Con el reloj de arena del pie se elige qué hacer cuando no quede nada por copiar ni convertir: cerrar Xpress, suspender el equipo o
+            apagarlo (en Mac, apagarlo no). Vale solo para esa vez y avisa un minuto antes, por si quieres pararlo. Con algo en pausa no se apaga.
+          </p>
+
+          <h2 id="window-mas-grande-o-mas-pequeno">Más grande o más pequeño</h2>
+          <p>
+            <kbd>Ctrl</kbd> y <kbd>+</kbd> lo agranda todo, <kbd>Ctrl</kbd> y <kbd>-</kbd> lo achica y <kbd>Ctrl</kbd> y <kbd>0</kbd> lo deja como
+            estaba. También está en Ajustes › La app, con los nueve temas de color. Cada usuario tiene lo suyo.
+          </p>
+
+          <h2 id="window-trucos-que-valen-en-toda-la-app">Trucos que valen en toda la app</h2>
+          <ul>
+            <li>
+              <strong>Pasa el ratón por encima.</strong> Casi todo tiene una explicación: qué hace un botón, qué falta de un fichero, cómo se calculó
+              un precio.
+            </li>
+            <li><strong>Clic derecho.</strong> En un dispositivo, en un fichero o en un video de la cola salen todas sus acciones.</li>
+            <li><strong>Las columnas se ensanchan</strong> arrastrando su borde; con doble clic vuelven a su sitio.</li>
+            <li><strong>F1</strong> abre este manual por la sección en la que estás.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="home" data-name="Inicio">
+        <div class="text">
+          <p class="crumb">Trabajar</p>
+          <h1>Inicio</h1>
+          <p class="lead">El día de un vistazo: cuánto se ha cobrado, cómo va y qué hay que mirar.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img class="at-day" src="img/inicio-c.webp" alt="La mañana comparada con un día normal." width="1800" height="1125" loading="lazy" />
+              <img class="at-night" src="img/inicio-n.webp" alt="La mañana comparada con un día normal." width="1800" height="1125" loading="lazy" />
+            </button>
+            <figcaption>La mañana comparada con un día normal.</figcaption>
+          </figure>
+
+          <h2 id="home-las-cuatro-tarjetas">Las cuatro tarjetas</h2>
+          <p>
+            <strong>Cobrado</strong>, <strong>dispositivos</strong>, <strong>copiado</strong> y <strong>por cobrar</strong>. Debajo de cada una se
+            compara con lo normal a esta hora: los últimos días iguales a hoy, o los últimos con trabajo si aún no hay bastantes.
+          </p>
+
+          <h2 id="home-la-grafica">La gráfica</h2>
+          <p>Lo de hoy en color y, detrás, lo normal. Con «14 días» se ven las dos últimas semanas.</p>
+
+          <h2 id="home-pide-atencion">Pide atención</h2>
+          <p>
+            Lo que se puede olvidar: una caja que no cuadró, deudas abiertas, cuentas sin cobrar o ficheros que no se copiaron. Al pulsar una línea
+            vas a donde se arregla.
+          </p>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>Un trabajador ve aquí solo lo de su turno. Sin turno abierto, esta sección no sale.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="copy" data-name="Copiar">
+        <div class="text">
+          <p class="crumb">Trabajar</p>
+          <h1>Copiar</h1>
+          <p class="lead">El centro de la suite: todos los dispositivos conectados y lo que se le está copiando a cada uno.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/copiar-c.webp"
+                alt="Dos lectores leen; cada destino lleva su progreso, su precio y lo que le queda."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/copiar-n.webp"
+                alt="Dos lectores leen; cada destino lleva su progreso, su precio y lo que le queda."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Dos lectores leen; cada destino lleva su progreso, su precio y lo que le queda.</figcaption>
+          </figure>
+
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>
+              ¿Solo quieres copiar? Estrecha la ventana y déjala a un lado, como un copiador pequeño. Queda lo justo: cada dispositivo con su barra
+              debajo.
+            </p>
+          </div>
+
+          <h2 id="copy-echar-algo-a-copiar">Echar algo a copiar</h2>
+          <ul>
+            <li><strong>Suelta encima de un dispositivo</strong> lo que arrastres: se copia en ese.</li>
+            <li>
+              <strong>Elige varios y suelta en uno de ellos</strong>: se copia en todos los elegidos. El origen se lee una sola vez, así que copiar a
+              diez cuesta casi lo mismo que a uno.
+            </li>
+            <li><strong>Añade cuando quieras.</strong> Lo nuevo se pone detrás; no hay que esperar a que termine lo anterior.</li>
+          </ul>
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>
+              Para elegir varios: <kbd>Ctrl</kbd> y clic, <kbd>Mayús</kbd> y clic, o dibuja un recuadro con el ratón. <kbd>Ctrl</kbd> <kbd>A</kbd> los
+              elige todos y <kbd>Esc</kbd> quita la selección.
+            </p>
+          </div>
+
+          <h2 id="copy-elegir-que-hace-la-tirada">Elegir qué hace la tirada</h2>
+          <p>
+            En Windows, arrastra <strong>con el botón derecho</strong>; en Mac, mantén <kbd>Mayús</kbd> al soltar. Sale un menú con las formas de
+            copiar. En Linux, lo que sueltas desde fuera siempre se copia; para mover o borrar, usa el <a href="#explorer">Explorador</a> de la suite.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Forma</th>
+                <th>Qué hace</th>
+              </tr>
+              <tr>
+                <td>Copiar</td>
+                <td>Copia lo tirado. No borra nada.</td>
+              </tr>
+              <tr>
+                <td>Mover</td>
+                <td>Copia y quita el origen, pero solo cuando todos los destinos lo tienen completo.</td>
+              </tr>
+              <tr>
+                <td>Quitar lo tirado</td>
+                <td>Borra del dispositivo lo que sea el mismo fichero.</td>
+              </tr>
+              <tr>
+                <td>Eliminar diferencias</td>
+                <td>Borra del destino lo que no está en lo tirado, sin copiar.</td>
+              </tr>
+              <tr>
+                <td>Espejo</td>
+                <td>Borra lo que sobra y copia lo que falta: queda igual que el origen.</td>
+              </tr>
+              <tr>
+                <td>Sincronizar</td>
+                <td>Como Espejo, pero lo que está en otra carpeta se mueve en vez de copiarse otra vez.</td>
+              </tr>
+            </table>
+          </div>
+          <p>Todo lo que borra enseña antes cuánto se va a borrar, y pregunta.</p>
+
+          <h2 id="copy-desde-el-explorador-de-windows">Desde el Explorador de Windows</h2>
+          <p>
+            Con la suite abierta, lo que <strong>copias, cortas y pegas o arrastras</strong> en el Explorador de Windows de un dispositivo a otro lo
+            hace Xpress, también hacia un celular. Lo verás en su fila, como si lo hubieras soltado en la suite.
+          </p>
+          <p>
+            Lo que no va a un dispositivo de la suite, o sale de un celular, lo sigue haciendo Windows. Se apaga en Ajustes → La app →
+            <strong>Copiar desde Windows</strong>.
+          </p>
+          <h2 id="copy-los-colores-de-un-dispositivo">Los colores de un dispositivo</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Estado</th>
+                <th>Qué pasa</th>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-copy)"></i>Copiando</td>
+                <td>Se le está escribiendo. A la derecha, velocidad y lo que le queda.</td>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-queued)"></i>En cola</td>
+                <td>Tiene ficheros pedidos y espera su turno.</td>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-pause)"></i>En pausa</td>
+                <td>Parado por ti. No frena a los demás.</td>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-done)"></i>Terminado</td>
+                <td>Lo tiene todo.</td>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-error)"></i>Con errores</td>
+                <td>Algún fichero no se copió. El motivo está en su lista de trabajo.</td>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-off)"></i>Desconectado</td>
+                <td>Se sacó a medias. Si vuelve, sigue donde estaba.</td>
+              </tr>
+            </table>
+          </div>
+
+          <h2 id="copy-lo-que-se-puede-hacer-con-cada-uno">Lo que se puede hacer con cada uno</h2>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img class="at-day" src="img/menu-c.webp" alt="El clic derecho sobre un dispositivo." width="1800" height="1125" loading="lazy" />
+              <img class="at-night" src="img/menu-n.webp" alt="El clic derecho sobre un dispositivo." width="1800" height="1125" loading="lazy" />
+            </button>
+            <figcaption>El clic derecho sobre un dispositivo.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Pausar y seguir</strong>, uno, varios o todos.</li>
+            <li><strong>Subir prioridad</strong>: su lector lo atiende antes. Úsalo con quien tiene prisa.</li>
+            <li><strong>Clonar la lista de…</strong>: le echa lo mismo que ya se le tiró a otro.</li>
+            <li><strong>Continuar…</strong>: lo que sigue de sus series. Está en <a href="#continue">su capítulo</a>.</li>
+            <li><strong>Cliente…</strong> y <strong>Cobrar…</strong>: de quién es, y su cuenta.</li>
+            <li><strong>Poner alias…</strong>: un nombre que se recuerda, en lugar de «NO NAME».</li>
+            <li>
+              <strong>Nombrar el puerto…</strong>: «Delantero 1», para saber dónde está enchufada cada memoria. Un triángulo avisa si es USB 3 y ahí
+              va más lenta. Por ahora, en Windows.
+            </li>
+            <li>
+              <strong>Expulsar</strong>: la saca aunque otro programa la tenga abierta, y avisa cuando ya puedes quitarla. Si está copiando, sale sola
+              al terminar. Por ahora, en Windows.
+            </li>
+            <li>
+              <strong>Formatear…</strong>: la deja vacía, una o varias a la vez. Con trabajo, no. Qué dispositivos lo permiten se elige en Ajustes →
+              Dispositivos. Por ahora, en Windows.
+            </li>
+            <li>
+              <strong>Empezar sesión nueva</strong>: lo copiado antes deja de contar, como si llegara otra persona con la misma memoria. Los ficheros
+              siguen dentro.
+            </li>
+            <li><strong>Cancelar lo pendiente</strong>: lo copiado se queda; lo que falta no se copia.</li>
+          </ul>
+
+          <h2 id="copy-los-lectores">Los lectores</h2>
+          <p>
+            Arriba sale cada disco del que se está leyendo. Si uno va lento y tienes otro disco con lo mismo, <strong>Ayudar a lector</strong> hace
+            que los dos lean a la vez, y <strong>Cambiar lector</strong> pasa a leer del otro lo que falta. También se pueden pausar.
+          </p>
+
+          <h2 id="copy-si-algo-se-corta">Si algo se corta</h2>
+          <ul>
+            <li><strong>Se sacó la memoria</strong>: vuelve a ponerla y sigue sola. No se pierde nada.</li>
+            <li>
+              <strong>Se fue la luz o se cerró la app</strong>: al abrirla sale «Copia sin terminar». La continúas, la guardas con un nombre para otro
+              día o la descartas.
+            </li>
+            <li><strong>No cabe</strong>: lo que no entró se queda en su lista y entra solo en cuanto haya sitio.</li>
+          </ul>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>Mientras se copia, un fichero lleva otro nombre. Si en el dispositivo tiene su nombre de verdad, está completo.</p>
+          </div>
+
+          <h2 id="copy-favoritos-y-recientes">Favoritos y recientes</h2>
+          <p>
+            En el menú de la estrella guardas las carpetas que más copias, para echarlas sin buscarlas, y tienes las últimas tiradas para repetirlas.
+          </p>
+        </div>
+      </article>
+
+      <article id="device" data-name="Dentro de un dispositivo">
+        <div class="text">
+          <p class="crumb">Trabajar</p>
+          <h1>Dentro de un dispositivo</h1>
+          <p class="lead">Doble clic en un dispositivo y estás dentro: lo que tiene, lo que se le copia y lo que se llevó otras veces.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/dispositivo-c.webp"
+                alt="Explorar: cada fichero dice si ya se copió, si va por la mitad o si espera."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/dispositivo-n.webp"
+                alt="Explorar: cada fichero dice si ya se copió, si va por la mitad o si espera."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Explorar: cada fichero dice si ya se copió, si va por la mitad o si espera.</figcaption>
+          </figure>
+
+          <h2 id="device-explorar">Explorar</h2>
+          <p>
+            Sus carpetas y ficheros, con una marca en lo copiado en esta sesión. Aquí se crea, se renombra y se elimina. Si arrastras algo a una
+            carpeta, se copia dentro de ella. Todas las teclas están en <a href="#keys">Atajos</a>.
+          </p>
+          <p>Con la flecha de su nombre cambias a otro dispositivo sin salir.</p>
+
+          <p>
+            Al borrar, abajo sale cuántos ficheros van y una barra. La <strong>X</strong> lo para: lo ya borrado se queda borrado. Mientras, también
+            se ve en la fila del dispositivo, en Copiar.
+          </p>
+
+          <h2 id="device-lista-de-trabajo">Lista de trabajo</h2>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/trabajo-c.webp"
+                alt="Todo lo que se le ha tirado, en el orden en que se copia."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/trabajo-n.webp"
+                alt="Todo lo que se le ha tirado, en el orden en que se copia."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Todo lo que se le ha tirado, en el orden en que se copia.</figcaption>
+          </figure>
+          <ul>
+            <li>Filtra por estado: por copiar, copiado, con error o no cabe.</li>
+            <li><strong>Copiar primero</strong> pone un fichero delante. También se ordenan arrastrando o con <kbd>Alt</kbd> y las flechas.</li>
+            <li><strong>Repetir los que fallaron</strong> vuelve a intentarlo.</li>
+            <li><strong>Eliminar</strong> saca lo pendiente de la lista y borra del dispositivo lo ya copiado. Pregunta antes.</li>
+          </ul>
+
+          <h2 id="device-historial">Historial</h2>
+          <p>
+            Cada vez que vino: qué se llevó y cuánto se le cobró. Si trae apuntadas copias de otros locales que usan la suite, salen aparte, en «En
+            otros locales».
+          </p>
+        </div>
+      </article>
+
+      <article id="explorer" data-name="Explorador">
+        <div class="text">
+          <p class="crumb">Trabajar</p>
+          <h1>Explorador</h1>
+          <p class="lead">Hasta cuatro carpetas a la vez, de cualquier dispositivo, para copiar, mover y ordenar entre ellas.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/explorador-c.webp"
+                alt="Dos exploradores: el de la izquierda copia en el de la derecha."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/explorador-n.webp"
+                alt="Dos exploradores: el de la izquierda copia en el de la derecha."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Dos exploradores: el de la izquierda copia en el de la derecha.</figcaption>
+          </figure>
+
+          <h2 id="explorer-como-se-copia-aqui">Cómo se copia aquí</h2>
+          <p>
+            El explorador en el que estás es <strong>de donde se copia</strong>; el de la flecha hacia abajo, <strong>donde se copia</strong>. Elige
+            lo que quieras y pulsa <strong>Copiar</strong> (<kbd>F5</kbd>) o <strong>Mover</strong> (<kbd>F6</kbd>). Con <kbd>Tab</kbd> pasas de uno a
+            otro.
+          </p>
+          <ul>
+            <li>
+              Arrastrar <strong>mueve</strong> dentro del mismo dispositivo y <strong>copia</strong> a otro. <kbd>Mayús</kbd> obliga a mover y
+              <kbd>Alt</kbd> a copiar.
+            </li>
+            <li>También vale copiar, cortar y pegar, como siempre.</li>
+            <li>«A varios destinos» lo manda de una vez a los que marques.</li>
+            <li>Lo que ya está en el otro lado sale con «ya está».</li>
+          </ul>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>Todo lo copiado desde aquí pasa por el mismo motor: se ve en Copiar, se cobra y se apunta igual.</p>
+          </div>
+
+          <h2 id="explorer-colocarlo-a-tu-gusto">Colocarlo a tu gusto</h2>
+          <p>
+            Uno, dos al lado, dos encima, tres o cuatro. Cada uno puede tener varias pestañas (<kbd>Ctrl</kbd> <kbd>T</kbd>) y se puede dejar vacío.
+          </p>
+
+          <h2 id="explorer-herramientas">Herramientas</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Herramienta</th>
+                <th>Para qué</th>
+              </tr>
+              <tr>
+                <td>Comparar</td>
+                <td>Dice en qué se diferencian dos carpetas y las iguala hacia un lado o hacia los dos. Borrar lo que sobra es aparte y pregunta.</td>
+              </tr>
+              <tr>
+                <td>Repetidos</td>
+                <td>Encuentra ficheros iguales y dice cuánto sitio sobra.</td>
+              </tr>
+              <tr>
+                <td>Cambiar nombres</td>
+                <td>Renombra muchos a la vez: cambia una palabra por otra, numera, pon la fecha o la carpeta. Se ve cómo quedan antes de hacerlo.</td>
+              </tr>
+              <tr>
+                <td>Espacio</td>
+                <td>La tecla <kbd>Espacio</kbd> mide cuánto ocupan las carpetas elegidas.</td>
+              </tr>
+            </table>
+          </div>
+
+          <h2 id="explorer-ver-solo-lo-que-interesa">Ver solo lo que interesa</h2>
+          <p>
+            En «Qué se ve» eliges solo videos, música o fotos, o escribes un patrón como <code>*.mkv; *.avi</code>. «Todo junto, sin carpetas» saca lo
+            de dentro de todas a una sola lista.
+          </p>
+        </div>
+      </article>
+
+      <article id="search" data-name="Buscador">
+        <div class="text">
+          <p class="crumb">Trabajar</p>
+          <h1>Buscador</h1>
+          <p class="lead">Encuentra un título al momento en todos tus discos, también en los que no están conectados.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/buscador-c.webp"
+                alt="El buscador ocupa un explorador: lo que encuentres se copia en el de al lado."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/buscador-n.webp"
+                alt="El buscador ocupa un explorador: lo que encuentres se copia en el de al lado."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>El buscador ocupa un explorador: lo que encuentres se copia en el de al lado.</figcaption>
+          </figure>
+
+          <h2 id="search-buscar">Buscar</h2>
+          <p>Ábrelo con el botón «Buscar» del Explorador o con <kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>F</kbd>.</p>
+          <ul>
+            <li>Escribe las palabras <strong>en cualquier orden y sin tildes</strong>: <code>casa papel 2x01</code>.</li>
+            <li>Con asterisco buscas por extensión: <code>*.mp4</code>.</li>
+            <li>En «Filtros»: qué es, tamaño y en qué disco. «También por la carpeta» saca lo que está dentro de una carpeta que se llame así.</li>
+            <li>Al pulsar en la barra salen tus últimas búsquedas.</li>
+          </ul>
+          <p>Si algo está en varios sitios sale una sola vez, y dice en cuántos.</p>
+          <p>
+            Pulsar un resultado solo lo elige. Para ir a donde está, clic derecho y «Ir a su carpeta»: se abre en otra pestaña y la lista se queda
+            como estaba.
+          </p>
+
+          <h2 id="search-tus-listas">Tus listas</h2>
+          <p>Junta lo que quieras bajo un nombre, como «Pelis Acción», aunque esté en discos distintos. Los ficheros no se mueven de donde están.</p>
+          <ul>
+            <li>
+              <strong>Meter algo</strong>: clic derecho sobre un resultado o en cualquier carpeta, «Añadir a una lista». Ahí mismo haces una nueva.
+            </li>
+            <li>
+              <strong>Verla</strong>: antes de escribir nada salen tus listas; también están en «Filtros». Si escribes, busca solo dentro de ella.
+            </li>
+            <li>
+              <strong>Sacar algo</strong>: clic derecho y «Sacar de…». El lápiz le cambia el nombre y la papelera quita la lista, nunca los ficheros.
+            </li>
+          </ul>
+          <p>Si mueves o renombras un fichero, vuelve a meterlo: la lista recuerda dónde estaba.</p>
+
+          <h2 id="search-en-que-discos-busca">En qué discos busca</h2>
+          <p>
+            Los discos del equipo entran solos. Para los externos, marca la lupa en <strong>Ajustes › Dispositivos</strong>. La primera vez se lee el
+            disco entero; después se mantiene al día.
+          </p>
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>Un disco sin conectar se sigue viendo en el buscador. Si alguien pide algo que está ahí, ya sabes cuál hay que poner.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="continue" data-name="Continuar">
+        <div class="text">
+          <p class="crumb">Trabajar</p>
+          <h1>Continuar</h1>
+          <p class="lead">«¿Por cuál iba?» La suite lo sabe, busca lo que sigue en tus discos y lo copia.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/continuar-c.webp"
+                alt="Por cuál va en cada serie, qué sigue y cuánto costará."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/continuar-n.webp"
+                alt="Por cuál va en cada serie, qué sigue y cuánto costará."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Por cuál va en cada serie, qué sigue y cuánto costará.</figcaption>
+          </figure>
+
+          <h2 id="continue-como-se-usa">Cómo se usa</h2>
+          <ol class="steps">
+            <li>
+              <strong>Clic derecho en el dispositivo y «Continuar…»</strong>, o la tecla <kbd>+</kbd> desde cualquier sección. También vale dentro de
+              él, sobre un capítulo o una carpeta: entonces sigue solo esa serie.
+            </li>
+            <li><strong>Di hasta dónde</strong> Tantos capítulos, tantos GB, tanto dinero, todos, o lo que quepa.</li>
+            <li><strong>Repasa y copia</strong> Quita la serie que no quiera, o abre una para quitar y poner capítulos sueltos.</li>
+          </ol>
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>«Dame veinte pesos de lo mío»: elige <strong>Dinero</strong>, escribe 20 y la suite reparte los capítulos con tu tarifa.</p>
+          </div>
+          <p>
+            Si hay varias series, los GB y el dinero pueden ser <strong>en total</strong> (un capítulo de cada una por vuelta) o
+            <strong>de cada una</strong>.
+          </p>
+
+          <h2 id="continue-de-donde-sabe-por-cual-va">De dónde sabe por cuál va</h2>
+          <p>De lo que tiene el dispositivo, de lo que se llevó otras veces, aunque ya lo borrara, y de lo que se le está copiando ahora.</p>
+          <p>
+            Vale para todo lo que lleve un número: series, novelas, programas, cursos. Los capítulos nuevos caen en la misma carpeta en la que tenía
+            los otros.
+          </p>
+
+          <h2 id="continue-lo-que-avisa">Lo que avisa</h2>
+          <ul>
+            <li><strong>«Se para aquí: falta alguno antes…»</strong> No se salta capítulos. Si aun así los quiere, ábrela y márcalos.</li>
+            <li><strong>«Conecta el disco para copiarla»</strong> Está en un disco que ahora no tienes puesto.</li>
+            <li><strong>«Ya se lo llevó»</strong> Lo tuvo y lo borró: se le puede volver a dar.</li>
+            <li><strong>«De un capítulo hay varias versiones»</strong> Va la que más pesa.</li>
+            <li>
+              <strong>El nombre de un patrón, o «Sin patrón»</strong> Con cuál se entendieron los nombres de esa carpeta. Si se equivoca, cambia ese.
+            </li>
+          </ul>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>
+              Solo busca en los discos del <a href="#search">buscador</a>. Si no encuentra algo que tienes, mira que su disco esté marcado. Si no
+              entiende el nombre, enséñale con un <a href="#patterns">patrón</a>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article id="patterns" data-name="Patrones">
+        <div class="text">
+          <p class="crumb">Trabajar</p>
+          <h1>Patrones</h1>
+          <p class="lead">Enséñale a la suite cómo se llaman tus videos, sin saber nada de programación.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/patron-c.webp"
+                alt="Un nombre de los tuyos, partido en bloques, y lo que la suite entiende."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/patron-n.webp"
+                alt="Un nombre de los tuyos, partido en bloques, y lo que la suite entiende."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Un nombre de los tuyos, partido en bloques, y lo que la suite entiende.</figcaption>
+          </figure>
+
+          <h2 id="patterns-para-que-sirven">Para qué sirven</h2>
+          <p>
+            Para saber que <code>LQSA 17x05.mkv</code> es el capítulo 5 de la temporada 17. De eso dependen <a href="#continue">Continuar</a>, el
+            aviso de lo repetido y las estadísticas de lo más pedido. Vienen hechos los más usados; solo necesitas otro si nombras de una forma muy
+            tuya.
+          </p>
+
+          <h2 id="patterns-hacer-uno">Hacer uno</h2>
+          <ol class="steps">
+            <li><strong>Ajustes › Copiar › Patrones, «Patrón nuevo»</strong> Escribe un nombre real de los tuyos.</li>
+            <li><strong>Pulsa «Armar solo»</strong> La app lo parte en bloques: título, temporada, capítulo, separadores…</li>
+            <li><strong>Retoca lo que haga falta</strong> Añade bloques con un clic o arrástralos a su sitio.</li>
+            <li><strong>Mira la comprobación</strong> En verde, dice qué entiende de cada parte. Debajo lo pruebas con videos de tus discos.</li>
+          </ol>
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>Se prueban de arriba abajo y vale el primero que lo lee. Pon arriba los más concretos.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="convert" data-name="Convertir">
+        <div class="text">
+          <p class="crumb">Trabajar</p>
+          <h1>Convertir</h1>
+          <p class="lead">Videos y música en el formato que lee cualquier televisor, uno detrás de otro y sin vigilarlos.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/cola-c.webp"
+                alt="La cola: cuánto ocupaba cada uno, cuánto ocupa ahora y cómo va."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/cola-n.webp"
+                alt="La cola: cuánto ocupaba cada uno, cuánto ocupa ahora y cómo va."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>La cola: cuánto ocupaba cada uno, cuánto ocupa ahora y cómo va.</figcaption>
+          </figure>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>Necesita los códecs. Cómo ponerlos está en <a href="#start-poner-los-codecs">Primeros pasos</a>.</p>
+          </div>
+
+          <h2 id="convert-convertir-algo">Convertir algo</h2>
+          <ol class="steps">
+            <li><strong>Añádelo</strong> Suelta videos o carpetas en «Preparar», o hazlo desde el Explorador con el clic derecho.</li>
+            <li><strong>Elige el perfil</strong> Dice cómo queda. «Cualquier televisor» sirve casi siempre.</li>
+            <li><strong>Mira la estimación y convierte</strong> Antes de empezar ya se ve lo que ocupará, más o menos.</li>
+          </ol>
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>Con el clic derecho, «Convertir» enseña tus perfiles: eliges uno y va directo a la cola, sin salir de donde estás.</p>
+          </div>
+
+          <h2 id="convert-pistas">El sonido y los subtítulos</h2>
+          <p>
+            Al lado de cada video se ve qué sonido y qué subtítulos llevará. Pulsa ahí y marca los que quieras, en el orden en que irán: el primero es
+            el principal. La estrella pone otro de principal.
+          </p>
+          <ul>
+            <li>Si el perfil pega los subtítulos en la imagen, se pega el primero y los demás van aparte, para elegirlos al verlo.</li>
+            <li>En AVI y MPG solo cabe uno, el pegado.</li>
+            <li>Con varios videos elegidos, el cambio va a todos, por idioma.</li>
+          </ul>
+
+          <h2 id="convert-clic-derecho">El clic derecho</h2>
+          <p>
+            En «Preparar», el clic derecho sobre un video, o sobre varios elegidos, deja convertir solo esos, darles <strong>otro perfil</strong>,
+            cambiar su sonido y sus subtítulos, extraerlos o ver el original en su carpeta.
+          </p>
+
+          <p>
+            Lo que tengas en Preparar se queda ahí aunque cierres la app: al abrirla está igual, con el perfil, las pistas, el nombre y la carpeta que
+            le pusiste a cada uno.
+          </p>
+
+          <h2 id="convert-la-cola">La cola</h2>
+          <p>
+            Sigue aunque cambies de sección. Cada video se puede pausar, poner el siguiente, volver a preparar o quitar, y el orden se cambia
+            arrastrando. Al terminar se comprueba que se ve entero; hasta entonces no lleva su nombre definitivo.
+          </p>
+          <p>
+            Si cierras la app con algo a medias, te pregunta. «Seguir en segundo plano» esconde la ventana, sigue trabajando y se cierra sola al
+            terminar; para volver a verla, abre la app. Si la cierras, o se va la luz, la cola se guarda y sigue sola la próxima vez: lo terminado se
+            queda y lo que iba a medias empieza de cero.
+          </p>
+          <p>
+            En cada uno terminado queda lo que tardó y cuántas veces más rápido fue que verlo (12× es una hora de video en cinco minutos). Abajo, lo
+            que lleva la cola entera. El tiempo en pausa no cuenta.
+          </p>
+          <p>Uno hecho se manda a un dispositivo con el clic derecho, «Copiar a…».</p>
+
+          <h2 id="convert-tus-perfiles">Tus perfiles</h2>
+          <p>
+            Se hacen en <strong>Ajustes › Convertir</strong>, a partir de uno de los que trae la app. Los que trae y no uses, apágalos ahí mismo:
+            dejan de salir en las listas.
+          </p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Parte</th>
+                <th>Qué se decide</th>
+              </tr>
+              <tr>
+                <td>Imagen</td>
+                <td>Formato, tamaño (también el que tú escribas), calidad y si usa la tarjeta gráfica.</td>
+              </tr>
+              <tr>
+                <td>Sonido</td>
+                <td>Qué idioma va, y todo al mismo volumen si quieres.</td>
+              </tr>
+              <tr>
+                <td>Subtítulos</td>
+                <td>Pegados en la imagen, aparte o ninguno; letra, color, borde, sombra y fondo.</td>
+              </tr>
+              <tr>
+                <td>Marca</td>
+                <td>El logo del negocio: dónde, cuánto se ve y con qué efecto.</td>
+              </tr>
+              <tr>
+                <td>Límites</td>
+                <td>Un tamaño máximo y un ahorro mínimo: lo que no lo cumpla se queda fuera.</td>
+              </tr>
+            </table>
+          </div>
+          <p>A la derecha se ve cómo quedará, con los subtítulos y la marca puestos.</p>
+
+          <h2 id="convert-donde-se-guarda">Dónde se guarda</h2>
+          <p>Abajo, en «Preparar»: junto al original o en la carpeta que elijas.</p>
+
+          <h2 id="convert-nombres">Cómo se llama</h2>
+          <p>
+            Debajo de cada video de la lista se ve, al momento, dónde saldrá y con qué nombre. Se cambia al lado, con el botón
+            <strong>Nombres</strong>:
+          </p>
+          <ul>
+            <li><strong>Como están</strong>: el mismo nombre que el original.</li>
+            <li><strong>Limpios</strong>: sin puntos, calidad ni páginas web. «Dark.S01E02.1080p» sale como «Dark 1x02».</li>
+            <li><strong>Las tuyas</strong>: las plantillas que hagas en <a href="#settings-convertir">Ajustes › Convertir › Nombres</a>.</li>
+          </ul>
+          <p>
+            El botón vale para toda la lista. Para uno o varios videos, elígelos y con el clic derecho, «Nombres», les pones otra: igual que con el
+            perfil.
+          </p>
+          <p>En <strong>Ajustes › Convertir</strong>, «Copiar los pósters» lleva también las imágenes que hay junto al video.</p>
+
+          <h2 id="convert-cliente">Cada cliente, en su carpeta</h2>
+          <p>
+            Con el botón <strong>Cliente</strong> dices de quién es la lista, y todo sale dentro de una carpeta con su nombre. Escríbelo: si ya está,
+            elígelo; si no, se crea.
+          </p>
+          <p>
+            ¿Hay videos de varios? Elige los de otro y con el clic derecho, «Cliente…», dices de quién son. En la lista se ve de quién es cada uno. Al
+            mandarla entera, el cliente se quita, para que lo siguiente no acabe en su carpeta.
+          </p>
+
+          <h2 id="convert-sacar">Sacar los subtítulos o el sonido</h2>
+          <p>
+            Clic derecho sobre uno o varios videos, en el Explorador o en «Preparar», y «Extraer sonido o subtítulos…». Marca los que quieras: el
+            sonido sale en MP3 y los subtítulos en SRT, cada uno en su fichero. Si sacas varios, llevan su idioma en el nombre.
+          </p>
+          <p>Los subtítulos que son dibujos, como los de algunos Blu-ray, no se pueden sacar como texto y no salen.</p>
+        </div>
+      </article>
+
+      <article id="prices" data-name="Cobrar y tarifas">
+        <div class="text">
+          <p class="crumb">El negocio</p>
+          <h1>Cobrar y tarifas</h1>
+          <p class="lead">Dices una vez cómo cobras. Desde ahí, cada copia lleva su precio puesto.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/tarifas-c.webp"
+                alt="Una tarifa por tipo de dispositivo, y a la derecha cómo saldría con números de verdad."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/tarifas-n.webp"
+                alt="Una tarifa por tipo de dispositivo, y a la derecha cómo saldría con números de verdad."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Una tarifa por tipo de dispositivo, y a la derecha cómo saldría con números de verdad.</figcaption>
+          </figure>
+
+          <h2 id="prices-las-formas-de-cobrar">Las formas de cobrar</h2>
+          <p>En <strong>Caja › Tarifas</strong>. Memorias, discos externos y celulares tienen cada uno la suya.</p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Forma</th>
+                <th>Cómo se cuenta</th>
+              </tr>
+              <tr>
+                <td>Por GB</td>
+                <td>Tanto por cada GB, o un precio según lo que ocupe.</td>
+              </tr>
+              <tr>
+                <td>Por fichero</td>
+                <td>Cada fichero tiene su precio, que puede depender de su tamaño.</td>
+              </tr>
+              <tr>
+                <td>Por todo junto</td>
+                <td>Un solo precio por el dispositivo.</td>
+              </tr>
+              <tr>
+                <td>Por carpeta</td>
+                <td>Cada carpeta el suyo. También vale escribirlo en su nombre: <code>Dark ($40)</code>.</td>
+              </tr>
+              <tr>
+                <td>Por duración</td>
+                <td>Cada video o canción, según lo que dura.</td>
+              </tr>
+              <tr>
+                <td>Por duración total</td>
+                <td>Según lo que dura todo junto.</td>
+              </tr>
+              <tr>
+                <td>A mano</td>
+                <td>Lo escribe quien cobra, cada vez.</td>
+              </tr>
+              <tr>
+                <td>Sin cobro</td>
+                <td>No se cobra.</td>
+              </tr>
+            </table>
+          </div>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>Para cobrar por duración hacen falta los códecs: son los que miden cuánto dura cada fichero.</p>
+          </div>
+          <p>Cada forma guarda sus precios aunque uses otra. La que se aplica es la que dice «En uso».</p>
+
+          <h2 id="prices-afinar-una-tarifa">Afinar una tarifa</h2>
+          <ul>
+            <li><strong>Con otro precio</strong>: la música, las fotos, una extensión o una carpeta se cobran aparte y no cuentan con lo demás.</li>
+            <li><strong>Al final de la cuenta</strong>: nunca menos de, nunca más de, y que acabe en múltiplos de 5 o de 10.</li>
+            <li><strong>Rebajas por llevarse mucho</strong>: desde tanto dinero, se rebaja la cuenta entera.</li>
+            <li><strong>Con trato propio</strong>: un dispositivo concreto con su tarifa, distinta de los de su tipo.</li>
+          </ul>
+
+          <h2 id="prices-cobrar">Cobrar</h2>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img class="at-day" src="img/cobro-c.webp" alt="La cuenta de un dispositivo." width="1800" height="1125" loading="lazy" />
+              <img class="at-night" src="img/cobro-n.webp" alt="La cuenta de un dispositivo." width="1800" height="1125" loading="lazy" />
+            </button>
+            <figcaption>La cuenta de un dispositivo.</figcaption>
+          </figure>
+          <p>
+            Pulsa el precio de un dispositivo, o clic derecho y «Cobrar…». Sale el total en grande, con el tipo de cobro que se le aplica, y, debajo,
+            lo ya cobrado y lo que falta. En «Movimientos» está todo lo que pasó, y ahí se deshace un cobro. Al pasar el ratón por el precio se ve
+            cómo se calculó.
+          </p>
+          <ul>
+            <li><strong>Cobrar</strong>: todo, o solo una parte. Al cobrar, la ventana se cierra.</li>
+            <li><strong>Dejar a deber</strong>: con una nota. Cuando ese dispositivo vuelva, la app avisa.</li>
+            <li>
+              En el menú <strong>⋯</strong>, <strong>Cambiar precio</strong> y <strong>Descuento o recargo</strong>: queda apuntado quién lo hizo y
+              por qué.
+            </li>
+            <li>También en <strong>⋯</strong>, <strong>Tarifa propia</strong>: solo para este dispositivo.</li>
+          </ul>
+
+          <h2 id="prices-si-despues-de-cobrar-cambia-algo">Si después de cobrar cambia algo</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Color</th>
+                <th>Qué significa</th>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-done)"></i>Cobrado</td>
+                <td>Todo en orden.</td>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-pause)"></i>Por cobrar</td>
+                <td>Falta cobrar algo: es nuevo, o se copió más después.</td>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-pause)"></i>A devolver</td>
+                <td>Se borraron ficheros ya cobrados. La cuenta dice cuáles y cuánto habría que devolver.</td>
+              </tr>
+              <tr>
+                <td><i class="dot" style="--c: var(--st-error)"></i>Deuda</td>
+                <td>Se fue debiendo.</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article id="cash" data-name="Caja">
+        <div class="text">
+          <p class="crumb">El negocio</p>
+          <h1>Caja</h1>
+          <p class="lead">El dinero del turno: lo que entra, lo que sale y lo que tiene que haber al contar.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img class="at-day" src="img/caja-c.webp" alt="Cada cobro, gasto y retirada del turno." width="1800" height="1125" loading="lazy" />
+              <img class="at-night" src="img/caja-n.webp" alt="Cada cobro, gasto y retirada del turno." width="1800" height="1125" loading="lazy" />
+            </button>
+            <figcaption>Cada cobro, gasto y retirada del turno.</figcaption>
+          </figure>
+
+          <h2 id="cash-lo-que-se-apunta">Lo que se apunta</h2>
+          <p>Los cobros entran solos. A mano se añaden tres cosas:</p>
+          <ul>
+            <li><strong>Fondo</strong>: dinero que se mete para dar cambio.</li>
+            <li><strong>Gasto</strong>: lo que se paga con dinero de la caja.</li>
+            <li><strong>Retirada</strong>: lo que se saca para guardarlo.</li>
+          </ul>
+          <p>«En caja» es lo que debería haber: lo cobrado y el fondo, menos gastos y retiradas.</p>
+
+          <h2 id="cash-corregir-un-cobro">Corregir un cobro</h2>
+          <p>
+            El lápiz de cada cobro lo corrige. Escribe lo que de verdad se cobró; <strong>con 0 se cancela</strong>. Lo de antes no desaparece: queda
+            a la vista, con quién lo cambió y por qué. Un gasto o una retirada se anulan con su flecha.
+          </p>
+
+          <h2 id="cash-cuentas">Cuentas</h2>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img class="at-day" src="img/cuentas-c.webp" alt="Las cuentas por cobrar." width="1800" height="1125" loading="lazy" />
+              <img class="at-night" src="img/cuentas-n.webp" alt="Las cuentas por cobrar." width="1800" height="1125" loading="lazy" />
+            </button>
+            <figcaption>Las cuentas por cobrar.</figcaption>
+          </figure>
+          <p>Todo lo que falta por cobrar, las deudas y el resto. Las deudas son de siempre, no solo de hoy.</p>
+
+          <h2 id="cash-cerrar">Cerrar</h2>
+          <p>
+            Cuentas el dinero, lo escribes y sale si <strong>cuadra</strong>, faltan o sobran. En «Turnos» el administrador ve los de todos, con lo
+            que cobró cada uno y cómo cerró.
+          </p>
+
+          <h2 id="cash-la-meta">La meta</h2>
+          <p>El administrador puede poner cuánto se quiere cobrar en un turno. Se ve en la caja y en el pie. Los trabajadores no la ven.</p>
+        </div>
+      </article>
+
+      <article id="clients" data-name="Clientes">
+        <div class="text">
+          <p class="crumb">El negocio</p>
+          <h1>Clientes</h1>
+          <p class="lead">De quién es cada memoria, qué se ha llevado y si debe algo.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/clientes-c.webp"
+                alt="Cada cliente, con lo que se llevó y lo que debe."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/clientes-n.webp"
+                alt="Cada cliente, con lo que se llevó y lo que debe."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Cada cliente, con lo que se llevó y lo que debe.</figcaption>
+          </figure>
+
+          <h2 id="clients-decir-de-quien-es-un-dispositivo">Decir de quién es un dispositivo</h2>
+          <p>
+            Clic derecho sobre él y «Cliente…». Escribe el nombre: si ya está, elígelo; si no, se crea ahí mismo. Un cliente puede tener varios
+            dispositivos, y la app los reconoce al volver.
+          </p>
+
+          <h2 id="clients-lo-que-ganas">Lo que ganas</h2>
+          <ul>
+            <li>
+              <strong>«Esto ya se lo llevó».</strong> Si le echas algo que ya se le copió, a ese dispositivo o a otro suyo, la app avisa y ofrece
+              copiar solo lo nuevo.
+            </li>
+            <li><strong>Las deudas van con la persona</strong>, aunque traiga otra memoria.</li>
+            <li><strong>Sabes quiénes son tus mejores clientes</strong>: cuánto vienen, cuánto se llevan y cuánto pagan.</li>
+          </ul>
+
+          <h2 id="clients-su-ficha">Su ficha</h2>
+          <p>
+            Pulsa uno para ver sus dispositivos, sus visitas, lo que ha pagado y lo que debe. Si lo creaste dos veces, «Juntar con otro» pasa todo a
+            uno solo. Eso no se puede deshacer.
+          </p>
+        </div>
+      </article>
+
+      <article id="stats" data-name="Estadísticas">
+        <div class="text">
+          <p class="crumb">El negocio</p>
+          <h1>Estadísticas</h1>
+          <p class="lead">Qué se pide, cuándo, quién lo cobró, y los reportes para llevártelo.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img class="at-day" src="img/estadisticas-c.webp" alt="El resumen de un periodo." width="1800" height="1125" loading="lazy" />
+              <img class="at-night" src="img/estadisticas-n.webp" alt="El resumen de un periodo." width="1800" height="1125" loading="lazy" />
+            </button>
+            <figcaption>El resumen de un periodo.</figcaption>
+          </figure>
+
+          <h2 id="stats-las-pestanas">Las pestañas</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Pestaña</th>
+                <th>Qué responde</th>
+              </tr>
+              <tr>
+                <td>Resumen</td>
+                <td>Cuánto se cobró y se copió, lo más pedido, a qué hora y por trabajador.</td>
+              </tr>
+              <tr>
+                <td>Visitas</td>
+                <td>Cada dispositivo que vino: qué se llevó, qué se borró y cuánto pagó.</td>
+              </tr>
+              <tr>
+                <td>Dispositivos</td>
+                <td>Cuáles vuelven, y cuánto se llevan.</td>
+              </tr>
+              <tr>
+                <td>Clientes</td>
+                <td>Los que más vienen.</td>
+              </tr>
+              <tr>
+                <td>Convertido</td>
+                <td>Qué se convirtió y cuánto sitio se ahorró.</td>
+              </tr>
+              <tr>
+                <td>Comparar</td>
+                <td>Este periodo con otro: ¿va mejor o peor?</td>
+              </tr>
+              <tr>
+                <td>Registro</td>
+                <td>Lo que va pasando, y los errores.</td>
+              </tr>
+            </table>
+          </div>
+          <p>
+            Arriba eliges el periodo: hoy, esta semana, el mes pasado o las fechas que quieras. En «Filtros», un trabajador, o si se copió con la app
+            o por fuera.
+          </p>
+
+          <h2 id="stats-sacar-un-reporte">Sacar un reporte</h2>
+          <p>El botón de la flecha se lleva lo que estás viendo, de tres formas:</p>
+          <ul>
+            <li>
+              <strong>En color</strong>: una página que se abre en cualquier navegador, sin la app. Se busca, se ordena y se despliega cada visita con
+              sus ficheros y su cobro.
+            </li>
+            <li><strong>En blanco y negro</strong>: la misma, para imprimirla sin gastar tinta.</li>
+            <li><strong>Hoja de cálculo</strong>: para abrirla en Excel.</li>
+          </ul>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>Un trabajador ve y exporta lo de su turno abierto, por si se lo piden.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="watch" data-name="Vigilancia">
+        <div class="text">
+          <p class="crumb">El negocio</p>
+          <h1>Vigilancia</h1>
+          <p class="lead">Si alguien apaga el servicio para trabajar sin que se apunte, aquí se ve.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img class="at-day" src="img/vigilancia-c.webp" alt="Cuándo arrancó y se paró cada cosa." width="1800" height="1125" loading="lazy" />
+              <img class="at-night" src="img/vigilancia-n.webp" alt="Cuándo arrancó y se paró cada cosa." width="1800" height="1125" loading="lazy" />
+            </button>
+            <figcaption>Cuándo arrancó y se paró cada cosa.</figcaption>
+          </figure>
+
+          <h2 id="watch-que-ensena">Qué enseña</h2>
+          <p>
+            Arriba, el pulso del servicio y del motor <strong>en vivo</strong>. Mientras contestan, laten; si uno se cae, la línea se queda plana y en
+            rojo, y se cuenta cuánto lleva así. La barra de debajo son las últimas 24 horas: pasa el ratón por una caída para ver desde cuándo hasta
+            cuándo fue.
+          </p>
+          <p>Debajo, lo que queda escrito, en una línea de tiempo con lo último arriba:</p>
+          <ul>
+            <li><strong>Cierre sin explicar</strong>: se paró y nadie lo apagó bien. Si se repite siempre a la misma hora, pregunta.</li>
+            <li><strong>Se apagó el equipo</strong>: un corte de luz, o un apagado de golpe.</li>
+            <li><strong>Reloj hacia atrás</strong>: alguien atrasó la hora.</li>
+            <li><strong>Se cayó el motor</strong>: dejó de contestar con la app abierta. Al cerrar la app se cierra con ella, y eso no cuenta.</li>
+          </ul>
+
+          <h2 id="watch-lo-que-se-copia-por-fuera">Lo que se copia por fuera</h2>
+          <p>
+            Con licencia se apunta también lo que se copia o se borra en un dispositivo conectado <strong>sin usar la suite</strong>, con el
+            explorador del sistema, por ejemplo. Sale en Estadísticas como «Por fuera».
+          </p>
+        </div>
+      </article>
+
+      <article id="users" data-name="Usuarios y turnos">
+        <div class="text">
+          <p class="crumb">El negocio</p>
+          <h1>Usuarios y turnos</h1>
+          <p class="lead">Quién puede entrar y qué puede hacer cada uno.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/usuarios-c.webp"
+                alt="Los usuarios, con lo que puede hacer cada uno."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/usuarios-n.webp"
+                alt="Los usuarios, con lo que puede hacer cada uno."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Los usuarios, con lo que puede hacer cada uno.</figcaption>
+          </figure>
+
+          <h2 id="users-los-dos-papeles">Los dos papeles</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <th></th>
+                <th>Trabajador</th>
+                <th>Administrador</th>
+              </tr>
+              <tr>
+                <td>Copiar, convertir y cobrar</td>
+                <td>En su turno</td>
+                <td>Siempre</td>
+              </tr>
+              <tr>
+                <td>Caja y estadísticas</td>
+                <td>Solo lo de su turno</td>
+                <td>Todo</td>
+              </tr>
+              <tr>
+                <td>Tarifas, clientes, usuarios y vigilancia</td>
+                <td>No</td>
+                <td>Sí</td>
+              </tr>
+              <tr>
+                <td>Ajustes</td>
+                <td>Solo lo suyo, como el tema</td>
+                <td>Todo</td>
+              </tr>
+              <tr>
+                <td>Licencia</td>
+                <td>La ve y la puede pedir</td>
+                <td>La pide y la carga</td>
+              </tr>
+            </table>
+          </div>
+          <p>El administrador principal es el que se creó al empezar. Los demás no pueden cambiarlo ni quitarlo.</p>
+
+          <h2 id="users-crear-y-quitar">Crear y quitar</h2>
+          <p>
+            «Nuevo usuario», su nombre, una contraseña y qué puede hacer. Si alguien se va, quítale «Puede entrar»: su historia se queda y él no
+            vuelve a entrar.
+          </p>
+
+          <h2 id="users-pasar-de-trabajar-solo-a-un-equipo">Pasar de trabajar solo a un equipo</h2>
+          <p>
+            Con «Usar contraseña y usuarios» empiezas a pedirla al abrir la app; tú quedas como administrador. Con «Quitar las contraseñas» vuelves a
+            entrar directamente.
+          </p>
+          <div class="note warn">
+            <svg aria-hidden="true"><use href="#i-triangle-exclamation-point" /></svg>
+            <p>No prestes tu contraseña de administrador: todo lo que se haga con ella se apunta a tu nombre.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="settings" data-name="Ajustes">
+        <div class="text">
+          <p class="crumb">A tu medida</p>
+          <h1>Ajustes</h1>
+          <p class="lead">Todo tiene un valor pensado para que funcione sin tocar nada. Cámbialo solo si te hace falta.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img class="at-day" src="img/ajustes-c.webp" alt="General › La app." width="1800" height="1125" loading="lazy" />
+              <img class="at-night" src="img/ajustes-n.webp" alt="General › La app." width="1800" height="1125" loading="lazy" />
+            </button>
+            <figcaption>General › La app.</figcaption>
+          </figure>
+
+          <h2 id="settings-general">General</h2>
+          <ul>
+            <li>
+              <strong>La app</strong>: nombre del negocio, tema, claro u oscuro, <strong>idioma</strong> (el del sistema, español o inglés), uso
+              horario del equipo, tamaño, <strong>sonidos</strong> (todos, solo los avisos o ninguno), si avisa de lo ya copiado, que el equipo no se
+              duerma copiando y las <a href="#backups">copias de seguridad</a>.
+            </li>
+            <li><strong>Dispositivos</strong>: qué se puede hacer con cada uno. Está justo debajo.</li>
+            <li><strong>Indexado</strong>: dónde busca el buscador y cuánto recuerda el explorador.</li>
+            <li><strong>Página para clientes</strong>: tiene <a href="#page">su capítulo</a>.</li>
+            <li><strong>Telegram</strong>: tiene <a href="#telegram">su capítulo</a>.</li>
+          </ul>
+
+          <h2 id="settings-proteger-un-disco">Proteger un disco</h2>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/aj-dispositivos-c.webp"
+                alt="Cada icono es un permiso, para un dispositivo o, arriba, para todos."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/aj-dispositivos-n.webp"
+                alt="Cada icono es un permiso, para un dispositivo o, arriba, para todos."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Cada icono es un permiso, para un dispositivo o, arriba, para todos.</figcaption>
+          </figure>
+          <p>En <strong>Dispositivos</strong>, cada fila tiene cinco marcas:</p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Marca</th>
+                <th>Qué permite</th>
+              </tr>
+              <tr>
+                <td>Visible</td>
+                <td>Sale en Copiar y recibe copias.</td>
+              </tr>
+              <tr>
+                <td>Borrar</td>
+                <td>Se puede borrar en él desde la app.</td>
+              </tr>
+              <tr>
+                <td>Mover</td>
+                <td>Se puede mover lo que hay en él. Sin marcar, solo se copia.</td>
+              </tr>
+              <tr>
+                <td>Buscar en él</td>
+                <td>Entra en el buscador, también cuando no está conectado.</td>
+              </tr>
+              <tr>
+                <td>Leer por adelantado</td>
+                <td>El explorador se lo sabe de antes y abre sus carpetas al momento.</td>
+              </tr>
+            </table>
+          </div>
+          <div class="note tip">
+            <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
+            <p>Quita «Borrar» en los discos de tu catálogo: nadie podrá borrar ni mover nada de ellos, ni sin querer.</p>
+          </div>
+          <p>Aquí mismo se añaden las <strong>carpetas de red</strong>: otro equipo o un NAS, como un destino más.</p>
+
+          <h2 id="settings-copiar-reglas">Copiar › Reglas</h2>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/aj-reglas-c.webp"
+                alt="Qué se hace con lo que ya está, y cómo se copia."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/aj-reglas-n.webp"
+                alt="Qué se hace con lo que ya está, y cómo se copia."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Qué se hace con lo que ya está, y cómo se copia.</figcaption>
+          </figure>
+          <p>
+            Qué hacer si un fichero ya está igual (de serie, omitirlo), si hay otro con el mismo nombre o si ya se copió en otra carpeta. También si
+            al mover el origen va a la papelera y si lo que no cabe entra solo.
+          </p>
+
+          <h2 id="settings-copiar-estructura">Copiar › Estructura</h2>
+          <p>Cómo quedan las carpetas en el dispositivo. Hay una para discos, otra para memorias y otra para celulares.</p>
+          <div class="table">
+            <table>
+              <tr>
+                <th>Estructura</th>
+                <th>Cómo queda</th>
+              </tr>
+              <tr>
+                <td>Estructura</td>
+                <td>El camino completo desde la raíz del disco de origen.</td>
+              </tr>
+              <tr>
+                <td>Carpetas</td>
+                <td>Lo que tiras, con su organización.</td>
+              </tr>
+              <tr>
+                <td>Ficheros</td>
+                <td>Todo suelto en la raíz.</td>
+              </tr>
+              <tr>
+                <td>Carpeta personalizada</td>
+                <td>Todo dentro de una carpeta con el nombre que pongas, con la fecha si quieres.</td>
+              </tr>
+              <tr>
+                <td>Carpeta superior</td>
+                <td>Como Carpetas, con la de encima también.</td>
+              </tr>
+              <tr>
+                <td>Sin estructura</td>
+                <td>Una carpeta entra con lo suyo; un fichero, suelto.</td>
+              </tr>
+            </table>
+          </div>
+
+          <h2 id="settings-copiar-memoria">Copiar › Memoria</h2>
+          <p>
+            Cuánta memoria del equipo usa la copia. <strong>Básico</strong> va bien en cualquier equipo; Intermedio y Avanzado aprovechan los que
+            tienen más. La app dice cuál te recomienda. Sin licencia va siempre en Básico.
+          </p>
+
+          <h2 id="settings-copiar-publicidad">Copiar › Publicidad</h2>
+          <p>
+            Un cartel, la lista de precios, un video corto: lo que añadas se pone solo, una vez, en cada memoria, disco externo o celular que viene a
+            copiar, dentro de una carpeta con el nombre que elijas. <strong>No se cobra</strong> ni sale como algo que se llevara el cliente. Si no
+            cabe, no va.
+          </p>
+          <p>
+            En Copiar, con el clic derecho en un dispositivo: «Poner la publicidad ahora», o «No ponerle publicidad» para que ese no la lleve nunca. A
+            los discos protegidos no se les pone.
+          </p>
+
+          <h2 id="settings-convertir">Convertir</h2>
+          <p>Los códecs, cuántos videos a la vez, tus perfiles y tus nombres. Más a la vez no siempre termina antes: se reparten el procesador.</p>
+          <p>
+            En <strong>Nombres</strong> se hacen las plantillas que luego se eligen en Convertir: una parte para las películas, otra para las series y
+            otra para las novelas. Pulsa las partes que cambian (nombre, título, carpeta, temporada, capítulo, perfil) y escribe lo demás. Debajo ves
+            cómo queda.
+          </p>
+          <p>
+            Los ceros del capítulo son sus cifras: con <code>{chapter:000} - {title}</code> una novela sale como «045 - La reina». Ahí mismo puedes
+            quitar la fecha, las tildes y los símbolos, y poner mayúscula en cada palabra.
+          </p>
+        </div>
+      </article>
+
+      <article id="page" data-name="Página para clientes">
+        <div class="text">
+          <p class="crumb">A tu medida</p>
+          <h1>Página para clientes</h1>
+          <p class="lead">Que cada cliente vea en su móvil cómo va su copia, sin preguntarte.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/aj-pagina-c.webp"
+                alt="Ajustes › General › Página para clientes."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/aj-pagina-n.webp"
+                alt="Ajustes › General › Página para clientes."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Ajustes › General › Página para clientes.</figcaption>
+          </figure>
+
+          <h2 id="page-encenderla">Encenderla</h2>
+          <ol class="steps">
+            <li><strong>Enciéndela en Ajustes › Página para clientes</strong> Decide si se ven los nombres de los ficheros o solo cuánto falta.</li>
+            <li>
+              <strong>Enseña el código QR</strong> El cliente lo apunta con la cámara y se abre en su navegador. Puedes imprimirlo y pegarlo en el
+              mostrador.
+            </li>
+          </ol>
+          <p>El móvil tiene que estar en <strong>la misma red wifi</strong> que el equipo. No hace falta Internet.</p>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>Es solo para mirar: desde ella no se puede copiar, borrar ni ver precios de otros. Sale con el tema de tu app.</p>
+          </div>
+
+          <h2 id="page-si-el-movil-no-la-abre">Si el móvil no la abre</h2>
+          <ul>
+            <li>Mira que esté en la misma wifi, no con datos.</li>
+            <li>El cortafuegos del equipo tiene que dejar pasar el puerto <code>5202</code>.</li>
+            <li>Si salen varias direcciones, prueba otra: hay una por cada red del equipo.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article id="telegram" data-name="Telegram">
+        <div class="text">
+          <p class="crumb">A tu medida</p>
+          <h1>Telegram</h1>
+          <p class="lead">Tu canal cuenta cómo va cada dispositivo y avisa cuando termina.</p>
+          <p>
+            Mientras copia hay un mensaje por dispositivo, que se actualiza sin sonar. Al acabar se quita y sale un aviso que sí suena, con los
+            ficheros y lo que pesan. Nunca dice rutas ni nombres de ficheros. Necesita Internet.
+          </p>
+
+          <h2 id="telegram-ponerlo">Ponerlo en marcha</h2>
+          <ol class="steps">
+            <li>
+              <strong>Crea tu bot</strong> En Telegram, escríbele <code>/newbot</code> a <strong>@BotFather</strong>. Te da un token: pégalo en
+              <strong>Ajustes › General › Telegram</strong>, en Bot, y pulsa Conectar.
+            </li>
+            <li><strong>Hazlo administrador del canal</strong> Con el permiso «Publicar mensajes».</li>
+            <li><strong>Escribe el canal</strong> Su <code>@nombre</code> o su enlace. Pulsa Enviar, mira que llegue la prueba y enciéndelo.</li>
+          </ol>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>
+              El token es como una contraseña: se queda en este equipo, no se vuelve a enseñar y no va en las copias de seguridad. Si alguien lo ve,
+              pide otro a @BotFather con <code>/revoke</code>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article id="backups" data-name="Copias de seguridad">
+        <div class="text">
+          <p class="crumb">A tu medida</p>
+          <h1>Copias de seguridad</h1>
+          <p class="lead">Usuarios, cobros, clientes y visitas, a salvo. Necesita licencia.</p>
+
+          <h2 id="backups-se-hacen-solas">Se hacen solas</h2>
+          <p>
+            Una al día, y se guardan las de dos semanas. En <strong>Ajustes › La app</strong> ves cuándo fue la última y puedes hacer una en el
+            momento.
+          </p>
+
+          <h2 id="backups-guardalas-en-otro-disco">Guárdalas en otro disco</h2>
+          <p>
+            En «Guardarlas además en» elige una carpeta de otro disco. Si se rompe el del equipo, no pierdes nada. Si ese disco no está puesto,
+            mientras tanto se guardan solo en el equipo.
+          </p>
+
+          <h2 id="backups-volver-a-una">Volver a una</h2>
+          <p>
+            «Volver a una copia» deja todo como estaba ese día. Lo apuntado después se pierde, así que antes la app guarda lo de ahora, por si hay que
+            volver.
+          </p>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>Aquí van los datos de la suite, no los videos de tus discos.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="license" data-name="Licencia">
+        <div class="text">
+          <p class="crumb">A tu medida</p>
+          <h1>Licencia</h1>
+          <p class="lead">Se paga la suite entera, sin partes sueltas. Sin licencia también funciona, para siempre, con unos topes.</p>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/licencia-c.webp"
+                alt="Sin licencia: los topes, y cómo pedirla."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/licencia-n.webp"
+                alt="Sin licencia: los topes, y cómo pedirla."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Sin licencia: los topes, y cómo pedirla.</figcaption>
+          </figure>
+
+          <h2 id="license-con-licencia-y-sin-ella">Con licencia y sin ella</h2>
+          <div class="table">
+            <table>
+              <tr>
+                <th></th>
+                <th>Sin licencia</th>
+                <th>Con licencia</th>
+              </tr>
+              <tr>
+                <td>Dispositivos a la vez</td>
+                <td>3</td>
+                <td>Todos los que conectes</td>
+              </tr>
+              <tr>
+                <td>Conversiones a la vez</td>
+                <td>1</td>
+                <td>Varias</td>
+              </tr>
+              <tr>
+                <td>Memoria de la copia</td>
+                <td>Básico</td>
+                <td>La que elijas</td>
+              </tr>
+              <tr>
+                <td>Lo que se hace por fuera de la app</td>
+                <td>No se apunta</td>
+                <td>Se apunta</td>
+              </tr>
+              <tr>
+                <td>Copias de seguridad</td>
+                <td>No</td>
+                <td>Una al día</td>
+              </tr>
+            </table>
+          </div>
+          <p>Todo lo demás es igual: explorador, buscador, cobros, caja, clientes y estadísticas.</p>
+
+          <h2 id="license-pedirla">Pedirla</h2>
+          <figure>
+            <button type="button" aria-label="Ver en grande">
+              <img
+                class="at-day"
+                src="img/licpago-c.webp"
+                alt="Abajo del todo en Licencia: pedirla, cargarla, y a dónde escribir y pagar."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+              <img
+                class="at-night"
+                src="img/licpago-n.webp"
+                alt="Abajo del todo en Licencia: pedirla, cargarla, y a dónde escribir y pagar."
+                width="1800"
+                height="1125"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Abajo del todo en Licencia: pedirla, cargarla, y a dónde escribir y pagar.</figcaption>
+          </figure>
+          <ol class="steps">
+            <li><strong>Escribe el nombre del titular y su celular</strong> En la sección Licencia.</li>
+            <li><strong>Pulsa «Copiar mensaje» y mándalo</strong> Ya lleva todo lo que hace falta.</li>
+            <li>
+              <strong>Paga la licencia</strong> En «Contacto y pago» están el celular, el canal de Telegram y las tarjetas BPA y BANDEC, con su botón
+              de copiar.
+            </li>
+            <li>
+              <strong>Carga el archivo <code>.lic</code> que recibas</strong> Suéltalo en la ventana o elígelo. Los topes se quitan en el momento.
+            </li>
+          </ol>
+
+          <h2 id="license-lo-que-conviene-saber">Lo que conviene saber</h2>
+          <ul>
+            <li>La licencia es <strong>de un equipo</strong>: en otro no vale.</li>
+            <li>La app avisa antes de que caduque. Si caduca, sigues trabajando con los topes, y nunca se corta una copia en marcha.</li>
+            <li>Deja el reloj del equipo en hora.</li>
+          </ul>
+
+          <h2 id="license-actualizar">Poner la versión nueva</h2>
+          <p>Cuando hay una versión nueva, la app avisa en Inicio y sale en Licencia, con lo que trae.</p>
+          <ol class="steps">
+            <li><strong>Pulsa «Actualizar»</strong> Se baja mientras sigues trabajando. Si se corta, «Seguir bajando» sigue donde iba.</li>
+            <li><strong>Pulsa «Instalar»</strong> Cuando no quede nada copiándose ni convirtiéndose. La app se cierra y tus datos se quedan.</li>
+          </ol>
+          <p>También puedes bajarla del navegador y ponerla a mano. La pone el administrador, dentro de los días que dice el aviso.</p>
+        </div>
+      </article>
+
+      <article id="keys" data-name="Atajos">
+        <div class="text">
+          <p class="crumb">Consultar</p>
+          <h1>Atajos</h1>
+          <p class="lead">Las teclas que ahorran tiempo.</p>
+
+          <h2 id="keys-en-toda-la-app">En toda la app</h2>
+          <div class="table keys">
+            <table>
+              <tr>
+                <td><kbd>+</kbd></td>
+                <td>Continuar: el capítulo o la carpeta que señalas, el dispositivo abierto o los elegidos en Copiar</td>
+              </tr>
+              <tr>
+                <td><kbd>F1</kbd></td>
+                <td>Este manual, por la sección en la que estás</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td>
+                <td>Más grande, más pequeño, normal</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> <kbd>A</kbd> · <kbd>Esc</kbd></td>
+                <td>Elegir todo · no elegir nada</td>
+              </tr>
+            </table>
+          </div>
+
+          <h2 id="keys-en-copiar-y-en-las-listas">En Copiar y en las listas</h2>
+          <div class="table keys">
+            <table>
+              <tr>
+                <td><kbd>Espacio</kbd></td>
+                <td>Pausar o reanudar los dispositivos elegidos</td>
+              </tr>
+              <tr>
+                <td><kbd>Intro</kbd></td>
+                <td>Ver el dispositivo por dentro</td>
+              </tr>
+              <tr>
+                <td><kbd>F2</kbd> · <kbd>F3</kbd> · <kbd>F4</kbd></td>
+                <td>Alias · cliente · cobrar</td>
+              </tr>
+              <tr>
+                <td><kbd>F5</kbd></td>
+                <td>Repetir los que fallaron</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> <kbd>E</kbd></td>
+                <td>Expulsar; si está copiando, sale al terminar</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> <kbd>F</kbd></td>
+                <td>Buscar un dispositivo</td>
+              </tr>
+              <tr>
+                <td><kbd>Alt</kbd> <kbd>↑</kbd> / <kbd>↓</kbd></td>
+                <td>Mover lo elegido en el orden</td>
+              </tr>
+              <tr>
+                <td><kbd>Supr</kbd></td>
+                <td>Quitar lo elegido de la lista o de la cola; en Copiar, cancelar lo pendiente</td>
+              </tr>
+              <tr>
+                <td>Doble clic</td>
+                <td>Entrar en un dispositivo; en su cabecera, salir</td>
+              </tr>
+            </table>
+          </div>
+
+          <h2 id="keys-al-arrastrar-desde-fuera">Al arrastrar desde fuera</h2>
+          <div class="table keys">
+            <table>
+              <tr>
+                <th></th>
+                <th>Windows</th>
+                <th>Mac</th>
+                <th>Linux</th>
+              </tr>
+              <tr>
+                <td>Elegir qué hacer</td>
+                <td>Arrastrar con el botón derecho</td>
+                <td>Mantener ⇧</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Quitarlo del dispositivo</td>
+                <td>Mantener Ctrl</td>
+                <td>Mantener ⌘</td>
+                <td>—</td>
+              </tr>
+            </table>
+          </div>
+
+          <h2 id="keys-en-el-explorador">En el Explorador</h2>
+          <div class="table keys">
+            <table>
+              <tr>
+                <td><kbd>Tab</kbd></td>
+                <td>Pasar al otro explorador</td>
+              </tr>
+              <tr>
+                <td><kbd>F2</kbd></td>
+                <td>Renombrar</td>
+              </tr>
+              <tr>
+                <td><kbd>F5</kbd></td>
+                <td>Copiar en el otro</td>
+              </tr>
+              <tr>
+                <td><kbd>F6</kbd></td>
+                <td>Mover al otro</td>
+              </tr>
+              <tr>
+                <td><kbd>F7</kbd></td>
+                <td>Nueva carpeta</td>
+              </tr>
+              <tr>
+                <td><kbd>F8</kbd></td>
+                <td>Eliminar</td>
+              </tr>
+              <tr>
+                <td><kbd>F9</kbd></td>
+                <td>Mandar a convertir</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td>
+                <td>Copiar, cortar y pegar</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> <kbd>T</kbd></td>
+                <td>Otra pestaña</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> <kbd>F</kbd></td>
+                <td>Buscar en esta carpeta</td>
+              </tr>
+              <tr>
+                <td><kbd>Ctrl</kbd> <kbd>Mayús</kbd> <kbd>F</kbd></td>
+                <td>Buscar en todos los discos</td>
+              </tr>
+              <tr>
+                <td><kbd>Espacio</kbd></td>
+                <td>Medir las carpetas elegidas</td>
+              </tr>
+            </table>
+          </div>
+          <div class="note note">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>En algunos Mac las teclas F1 a F9 se usan junto con <strong>fn</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="faq" data-name="Preguntas y problemas">
+        <div class="text">
+          <p class="crumb">Consultar</p>
+          <h1>Preguntas y problemas</h1>
+          <p class="lead">Lo que más se pregunta, con su respuesta corta.</p>
+
+          <h2 id="faq-copiar">Copiar</h2>
+          <details>
+            <summary>Conecto una memoria y no sale</summary>
+            <p>Mira primero si la ve tu sistema. Si la ve, en Ajustes › Dispositivos comprueba que esté marcada como Visible.</p>
+          </details>
+          <details>
+            <summary>Dice que se copia a 3 dispositivos a la vez</summary>
+            <p>
+              Es el tope de trabajar sin <a href="#license">licencia</a>. Lo que ya se copiaba sigue; uno en pausa con algo pendiente también cuenta.
+            </p>
+          </details>
+          <details>
+            <summary>Algún fichero sale con error</summary>
+            <p>
+              Entra en el dispositivo, «Lista de trabajo», y pasa el ratón por el fichero: dice el motivo. Cuando lo arregles, «Repetir los que
+              fallaron».
+            </p>
+          </details>
+          <details>
+            <summary>Se quitó la memoria a medias. ¿Vale lo copiado?</summary>
+            <p>Sí: lo que tiene su nombre de verdad está completo. Vuelve a ponerla y sigue sola.</p>
+          </details>
+          <details>
+            <summary>En la memoria hay un fichero que acaba en <code>.xpart</code></summary>
+            <p>
+              Se está copiando: al acabar y comprobarlo se queda con su nombre de verdad. Si se quitó la memoria a medias puede quedarse ahí; si no se
+              está copiando nada, bórralo sin miedo.
+            </p>
+          </details>
+          <details>
+            <summary>¿Por qué no copia un fichero que he tirado?</summary>
+            <p>Porque ya está, igual, en el dispositivo. Se cambia en Ajustes › Copiar › Reglas.</p>
+          </details>
+          <details>
+            <summary>Un celular no aparece</summary>
+            <p>Los celulares se ven en Windows. Desbloquéalo y elige «Transferir archivos» al conectarlo. En Mac y Linux no salen.</p>
+          </details>
+          <details>
+            <summary>En Linux no aparece una memoria</summary>
+            <p>Enciende «Montar solos los discos USB» en Ajustes › General: lo que enchufes sin montar se monta y sale en Copiar.</p>
+          </details>
+
+          <h2 id="faq-cobrar">Cobrar</h2>
+          <details>
+            <summary>Un dispositivo sale sin precio</summary>
+            <p>Su tipo no tiene tarifa: ponla en Caja › Tarifas. Los discos del equipo y los de red solo se cobran si les pones un trato propio.</p>
+          </details>
+          <details>
+            <summary>Me equivoqué al cobrar</summary>
+            <p>En Caja, el lápiz de ese cobro. Con 0 se cancela.</p>
+          </details>
+          <details>
+            <summary>¿Por qué me dice que devuelva dinero?</summary>
+            <p>Porque se borraron ficheros que ya se habían cobrado. Abre la cuenta: dice cuáles y cuánto.</p>
+          </details>
+          <details>
+            <summary>¿Se cobra dos veces si copio lo mismo otra vez?</summary>
+            <p>No, en la misma sesión un fichero se cobra una sola vez.</p>
+          </details>
+
+          <h2 id="faq-convertir">Convertir</h2>
+          <details>
+            <summary>No me deja convertir</summary>
+            <p>Faltan los códecs. En <a href="#start-poner-los-codecs">Primeros pasos</a> está cómo ponerlos.</p>
+          </details>
+          <details>
+            <summary>«Falló» en la cola</summary>
+            <p>Pasa el ratón por encima para ver por qué. Suele ser un video dañado o a medio descargar.</p>
+          </details>
+
+          <h2 id="faq-la-app">La app</h2>
+          <details>
+            <summary>«El servicio de la suite está parado»</summary>
+            <p>
+              Espera unos segundos: vuelve a intentarlo solo. Si no vuelve, reinicia el equipo. Mientras, lo que se estaba copiando sigue y se apunta
+              después.
+            </p>
+          </details>
+          <details>
+            <summary>Olvidé mi contraseña</summary>
+            <p>
+              Un administrador te pone otra en Usuarios y turnos. Si es la del único administrador, escribe al celular que sale en
+              <a href="#license-pedirla">Licencia › Contacto y pago</a>.
+            </p>
+          </details>
+          <details>
+            <summary>¿Mis datos salen del equipo?</summary>
+            <p>No. Todo se guarda en este equipo y la app no manda nada a Internet.</p>
+          </details>
+          <details>
+            <summary>¿La suite es de código abierto?</summary>
+            <p>
+              El motor sí, entero: es <a href="https://github.com/terranigma22/Xpress.Engine" target="_blank" rel="noopener">Xpress Engine</a>, gratis
+              para todos. La suite, que es lo que lo rodea (cobros, caja, clientes, usuarios y estadísticas), es de pago.
+            </p>
+          </details>
+          <details>
+            <summary>¿Se pierde algo al actualizar o reinstalar?</summary>
+            <p>No. Los datos están aparte de la app y se quedan, también al desinstalarla.</p>
+          </details>
+        </div>
+      </article>
+    </main>
+
+    <dialog aria-label="Captura en grande"></dialog>
+    <script src="manual.js"></script>
+    <script src="day.js"></script>
+  </body>
+</html>
