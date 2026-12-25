@@ -13,6 +13,10 @@ La última versión está en [Releases](https://github.com/terranigma22/Xpress-S
 
 Si ya la tienes, instálala encima: tus datos se quedan. La app también avisa cuando hay una versión nueva y la baja por ti, en la sección Licencia.
 
+## Manual
+
+[terranigma22.github.io/Xpress-Suite-Professional](https://terranigma22.github.io/Xpress-Suite-Professional/): cómo se instala y cómo se usa, paso a paso. Es el mismo que trae la app en Ayuda.
+
 ## Contacto
 
 Canal oficial de Telegram: [t.me/XpresSuite_Updates](https://t.me/XpresSuite_Updates)
