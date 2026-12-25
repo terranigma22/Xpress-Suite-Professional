@@ -6,11 +6,14 @@ La app para tu negocio de copia: copiar a muchos dispositivos a la vez, converti
 
 La última versión está en [Releases](https://github.com/terranigma22/Xpress-Suite-Professional/releases/latest).
 
-| Equipo | Archivo |
+| Tu equipo | Baja el que termina en |
 |---|---|
-| **Windows** de 64 bits | el que termina en `windows-x64.exe` |
-| **Mac** con chip de Apple | el que termina en `mac-arm64.pkg` |
-| **Linux**: Ubuntu, Debian y Mint (`.deb`), Fedora (`.rpm`) | **En camino.** Todavía no se puede bajar; saldrá aquí mismo |
+| **Windows** 10 u 11, de 64 bits | `windows-x64.exe` |
+| **Mac** con chip de Apple (M1 o posterior) | `mac-arm64.pkg` |
+| **Linux**: Ubuntu, Debian, Linux Mint | `linux-x64.deb` · *en camino* |
+| **Linux**: Fedora | `linux-x64.rpm` · *en camino* |
+
+Los de Linux todavía no se pueden bajar: saldrán aquí mismo, con esos nombres. El archivo `next.json` lo usa la app; no hace falta bajarlo.
 
 Si ya la tienes, instálala encima: tus datos se quedan. La app también avisa cuando hay una versión nueva y la baja por ti, en la sección Licencia.
 
