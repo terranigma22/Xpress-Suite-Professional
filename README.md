@@ -8,8 +8,9 @@ La última versión está en [Releases](https://github.com/terranigma22/Xpress-S
 
 | Equipo | Archivo |
 |---|---|
-| Windows de 64 bits | el que termina en `windows-x64.exe` |
-| Mac con chip de Apple | el que termina en `mac-arm64.pkg` |
+| **Windows** de 64 bits | el que termina en `windows-x64.exe` |
+| **Mac** con chip de Apple | el que termina en `mac-arm64.pkg` |
+| **Linux**: Ubuntu, Debian y Mint (`.deb`), Fedora (`.rpm`) | **En camino.** Todavía no se puede bajar; saldrá aquí mismo |
 
 Si ya la tienes, instálala encima: tus datos se quedan. La app también avisa cuando hay una versión nueva y la baja por ti, en la sección Licencia.
 
