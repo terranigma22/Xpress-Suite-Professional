@@ -1,0 +1,18 @@
+# Xpress Suite Professional
+
+La app para tu negocio de copia: copiar a muchos dispositivos a la vez, convertir videos, cobrar, llevar la caja y los turnos, y saber qué se hizo en cada momento.
+
+## Descargar
+
+La última versión está en [Releases](https://github.com/terranigma22/Xpress-Suite-Professional/releases/latest).
+
+| Equipo | Archivo |
+|---|---|
+| Windows de 64 bits | el que termina en `windows-x64.exe` |
+| Mac con chip de Apple | el que termina en `mac-arm64.pkg` |
+
+Si ya la tienes, instálala encima: tus datos se quedan. La app también avisa cuando hay una versión nueva y la baja por ti, en la sección Licencia.
+
+## Contacto
+
+Canal oficial de Telegram: [t.me/XpresSuite_Updates](https://t.me/XpresSuite_Updates)
