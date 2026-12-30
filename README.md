@@ -8,7 +8,8 @@ La última versión está en [Releases](https://github.com/terranigma22/Xpress-S
 
 | Tu equipo | Baja el que termina en |
 |---|---|
-| **Windows** 10 u 11, de 64 bits | `windows-x64-completo.exe` |
+| **Windows** 10 u 11, de 64 bits | `windows-x64-base.exe` |
+| **Mac** con chip de Apple (M1 o posterior) | `mac-arm64-base.pkg` |
 
 Trae todo lo que hace falta, sin Internet. Cuando haya una versión nueva, la app te avisa y la baja por ti, en la sección Licencia; tus datos se quedan.
 
