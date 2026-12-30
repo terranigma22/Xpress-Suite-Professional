@@ -4,6 +4,12 @@ const chapters = [...document.querySelectorAll('article')];
 const links = [...document.querySelectorAll('.chapters nav a')];
 const isMac = /Mac/.test(navigator.platform);
 
+/** Lo que se escribe desde aquí, en el idioma de la página. */
+const TEXTS = {
+  es: { toc: 'En esta página', around: 'Capítulo anterior y siguiente', none: 'No sale en el manual. Prueba con otra palabra.' },
+  en: { toc: 'On this page', around: 'Previous and next chapter', none: 'It is not in the manual. Try another word.' },
+}[root.lang];
+
 root.classList.add('js');
 
 // ─── Los colores ───
@@ -37,7 +43,7 @@ if (app) {
 // ─── Las teclas de cada sistema ───
 
 if (isMac) {
-  const NAMES = { Ctrl: '⌘', Mayús: '⇧', Alt: '⌥', Supr: '⌫' };
+  const NAMES = { Ctrl: '⌘', Mayús: '⇧', Shift: '⇧', Alt: '⌥', Supr: '⌫', Del: '⌫' };
   document.querySelectorAll('kbd').forEach((key) => (key.textContent = NAMES[key.textContent] ?? key.textContent));
 }
 
@@ -51,7 +57,7 @@ function open() {
   chapters.forEach((one) => one.classList.toggle('is-open', one === chapter));
   links.forEach((link) => mark(link, link.hash === `#${chapter.id}`));
   links.find((link) => link.hash === `#${chapter.id}`)?.scrollIntoView({ block: 'nearest' });
-  document.title = `${chapter.querySelector('h1').textContent} · Xpress Suite`;
+  document.title = `${chapter.querySelector('h1').textContent} · Xpress Suite Pro`;
 
   if (wanted && wanted !== chapter) {
     wanted.scrollIntoView();
@@ -79,15 +85,15 @@ chapters.forEach((chapter, index) => {
   if (heads.length > 1 && !chapter.classList.contains('cover')) {
     const toc = document.createElement('nav');
     toc.className = 'toc';
-    toc.setAttribute('aria-label', 'En esta página');
-    toc.innerHTML = '<b>En esta página</b>';
+    toc.setAttribute('aria-label', TEXTS.toc);
+    toc.innerHTML = `<b>${TEXTS.toc}</b>`;
     toc.append(...heads.map((head) => linkTo(head.id, head.textContent)));
     chapter.append(toc);
   }
 
   const next = document.createElement('nav');
   next.className = 'next';
-  next.setAttribute('aria-label', 'Capítulo anterior y siguiente');
+  next.setAttribute('aria-label', TEXTS.around);
   const around = { back: chapters[index - 1], on: chapters[index + 1] };
 
   for (const [way, one] of Object.entries(around).filter(([, one]) => one)) {
@@ -153,7 +159,7 @@ function search() {
   found.replaceChildren(...hits.map((hit) => resultOf(hit, words)));
 
   if (hits.length === 0) {
-    found.innerHTML = '<p>No sale en el manual. Prueba con otra palabra.</p>';
+    found.innerHTML = `<p>${TEXTS.none}</p>`;
   }
 }
 

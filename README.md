@@ -1,4 +1,4 @@
-# Xpress Suite Professional
+# Xpress Suite Pro
 
 La app para tu negocio de copia: copiar a muchos dispositivos a la vez, convertir videos, cobrar, llevar la caja y los turnos, y saber qué se hizo en cada momento.
 
@@ -8,12 +8,9 @@ La última versión está en [Releases](https://github.com/terranigma22/Xpress-S
 
 | Tu equipo | Baja el que termina en |
 |---|---|
-| **Windows** 10 u 11, de 64 bits | `windows-x64.exe` |
-| **Mac** con chip de Apple (M1 o posterior) | `mac-arm64.pkg` |
-| **Linux**: Ubuntu, Debian, Linux Mint | `linux-x64.deb` |
-| **Linux**: Fedora | `linux-x64.rpm` |
+| **Windows** 10 u 11, de 64 bits | `windows-x64-completo.exe` |
 
-Si ya la tienes, instálala encima: tus datos se quedan. La app también avisa cuando hay una versión nueva y la baja por ti, en la sección Licencia.
+Trae todo lo que hace falta, sin Internet. Cuando haya una versión nueva, la app te avisa y la baja por ti, en la sección Licencia; tus datos se quedan.
 
 ## Manual
 

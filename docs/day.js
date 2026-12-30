@@ -13,15 +13,134 @@
   const PACE = 1.7;
   const TICK = 0.05;
 
+  /** En inglés, lo que cambia. Lo demás (nombres y títulos) es igual. */
+  const ENGLISH = {
+    fichero: 'file',
+    ficheros: 'files',
+    ' conectado': ' connected',
+    ' desconectado': ' disconnected',
+    'Por cobrar': 'To charge',
+    ' a devolver': ' to give back',
+    Cobrado: 'Charged',
+    Terminado: 'Done',
+    'Desconectado: sigue solo al volver': 'Disconnected: goes on by itself when it returns',
+    ' libres': ' free',
+    ' por fuera de la app': ' outside the app',
+    ' copiados por fuera de la app': ' copied outside the app',
+    Catálogo: 'Catalog',
+    ' de ': ' of ',
+    'Nada todavía': 'Nothing yet',
+    'Conecta una memoria, un disco o un celular': 'Plug in a memory stick, a disk or a phone',
+    'Aparece aquí solo.': 'It shows up here by itself.',
+    Llegada: 'Arrival',
+    Lectores: 'Readers',
+    destino: 'target',
+    destinos: 'targets',
+    Destinos: 'Targets',
+    '3,4×': '3.4×',
+    '1,6 GB': '1.6 GB',
+    'En espera': 'Waiting',
+    'Cualquier televisor': 'Any TV',
+    Preparar: 'Prepare',
+    Cola: 'Queue',
+    Añadir: 'Add',
+    'En proceso': 'In progress',
+    Hechos: 'Done',
+    Fichero: 'File',
+    Estado: 'State',
+    'A la vez': 'At once',
+    ' hecho': ' done',
+    ' hechos': ' done',
+    'Buenas tardes, Rosa': 'Good afternoon, Rosa',
+    '12 % más que otros días': '12% more than other days',
+    '8 % más que otros días': '8% more than other days',
+    'Como siempre a esta hora': 'As usual at this time',
+    'Nadie debe nada': 'Nobody owes anything',
+    Dispositivos: 'Devices',
+    Copiado: 'Copied',
+    'Los últimos que pasaron': 'Last ones in',
+    Resumen: 'Summary',
+    Visitas: 'Visits',
+    Clientes: 'Clients',
+    Cuándo: 'When',
+    Dispositivo: 'Device',
+    Ficheros: 'Files',
+    Tamaño: 'Size',
+    'Hola, Luis': 'Hi, Luis',
+    '¿Quién eres?': 'Who are you?',
+    Contraseña: 'Password',
+    'código abierto': 'open source',
+    'Entrar solo a mirar': 'Just look',
+    'Martes, 29 de diciembre': 'Tuesday, December 29',
+    'Mar, 29 dic 2026': 'Tue, Dec 29, 2026',
+    '29 dic': 'Dec 29',
+    Hoy: 'Today',
+    '14 días': '14 days',
+    'Lo normal': 'Usual',
+    'Pide atención': 'Needs attention',
+    'Nada pendiente': 'Nothing pending',
+    Ahora: 'Now',
+    'No se está copiando nada': 'Nothing is being copied',
+    'Lo más pedido': 'Most requested',
+    ' visita': ' visit',
+    ' visitas': ' visits',
+    Convertido: 'Converted',
+    Comparar: 'Compare',
+    Registro: 'Log',
+    Borrados: 'Deleted',
+    Filtros: 'Filters',
+    Precio: 'Price',
+    'Por devolver': 'To give back',
+    ' · salieron 3 ya cobrados': ' · 3 already charged were removed',
+    Devolver: 'Give back',
+    Cobrar: 'Charge',
+    Capítulos: 'Chapters',
+    Dinero: 'Money',
+    Todos: 'All',
+    'Lo que quepa': 'What fits',
+    Continuar: 'Continue',
+    'Lo que sigue de cada cosa que se llevó por capítulos, buscado en tus discos.':
+      'What comes next in everything they took by episodes, found on your disks.',
+    'va por ': 'up to ',
+    ' capítulos': ' episodes',
+    Copiar: 'Copy',
+    '¿Abrir tu turno?': 'Open your shift?',
+    'Lo que se copia y se cobra se apunta en el turno abierto.': 'What is copied and charged is recorded in the open shift.',
+    'Abrir turno': 'Open shift',
+    Cuadra: 'It matches',
+    'Debería haber': 'There should be',
+    'Cerrar el turno': 'Close the shift',
+    'Cuenta el efectivo de la caja y escribe cuánto hay.': 'Count the cash in the box and type how much there is.',
+    'Cerrar turno': 'Close shift',
+    'Cambiar mi contraseña': 'Change my password',
+    'Cerrar mi turno': 'Close my shift',
+    Pausar: 'Pause',
+    'Clonar la lista de': 'Clone the list of',
+    Cliente: 'Client',
+    'Ver por dentro': 'Look inside',
+    'Paso anterior': 'Previous step',
+    'Paso siguiente': 'Next step',
+    Seguir: 'Resume',
+  };
+  const isEnglish = document.documentElement.lang === 'en';
+  const t = (text) => (isEnglish ? (ENGLISH[text] ?? text) : text);
+  const comma = isEnglish ? '.' : ',';
+  const hour = (text) => (isEnglish ? text.replace(/^0/, '').replace('a. m.', 'AM').replace('p. m.', 'PM') : text);
+
   const icon = (name, more = '') => `<svg class="i ${more}" aria-hidden="true"><use href="#i-${name}" /></svg>`;
-  const money = (amount) => `${amount < 0 ? '-' : ''}$${Math.abs(amount).toFixed(2).replace('.', ',')}`;
-  const size = (files) => `${(files * GB).toFixed(1).replace('.', ',').replace(',0', '')} GB`;
-  const files = (count) => `${count} ${count === 1 ? 'fichero' : 'ficheros'}`;
+  const money = (amount) => `${amount < 0 ? '-' : ''}$${Math.abs(amount).toFixed(2).replace('.', comma)}`;
+  const size = (files) => `${(files * GB).toFixed(1).replace('.0', '').replace('.', comma)} GB`;
+  const files = (count) => `${count} ${count === 1 ? t('fichero') : t('ficheros')}`;
+  const left = (count) => {
+    const seconds = Math.ceil((count * GB * 1000) / 41);
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  };
   const mark = document.querySelector('.brand svg').outerHTML;
 
   // ─── Lo que hay en la ventana ───
 
   let s;
+  let step = 0;
 
   const fresh = () => ({
     section: 'login',
@@ -31,6 +150,7 @@
     shift: false,
     targets: [],
     picked: [],
+    welcome: undefined,
     dialog: undefined,
     menu: undefined,
     toast: undefined,
@@ -45,8 +165,8 @@
 
   const find = (id) => s.targets.find((one) => one.id === id);
 
-  const plug = (id, name, client, free) =>
-    s.targets.push({ id, name, client, free, title: '', first: 1, season: 1, total: 0, done: 0, paid: 0, state: 'idle' });
+  const plug = (id, name, client, free, room) =>
+    s.targets.push({ id, name, client, free, room, title: '', first: 1, season: 1, total: 0, done: 0, paid: 0, state: 'idle' });
   const unplug = (id) => (s.targets = s.targets.filter((one) => one.id !== id));
 
   const copy = (id, title, season, first, total, pace = PACE) =>
@@ -89,24 +209,25 @@
 
   const steps = [
     {
-      lasts: 7.5,
+      lasts: 8.6,
       beats: [
         [0.6, aim('[data-k=LU]')],
         [1.6, click(() => (s.chosen = true))],
         ...type(2.1, 7, (count) => (s.typed = count)),
         [3.2, aim('.enter')],
-        [4, click(() => Object.assign(s, { section: 'copy', user: 'Luis', dialog: 'shift' }))],
-        [4.8, aim('.yes')],
-        [5.9, click(() => Object.assign(s, { shift: true, dialog: undefined }))],
+        [4, click(() => Object.assign(s, { section: 'shift', user: 'Luis' }))],
+        [4.9, aim('.open-shift')],
+        [6, click(() => Object.assign(s, { section: 'copy', shift: true, welcome: 'Luis', aim: undefined }))],
+        [7.6, () => (s.welcome = undefined)],
       ],
     },
     {
       lasts: 6,
       beats: [
-        [0.8, () => plug('kin', 'KINGSTON 32', 'Marta', 22)],
-        [0.8, say('KINGSTON 32 conectado')],
-        [2.4, () => plug('san', 'SANDISK 64', 'Marta', 41)],
-        [2.4, say('SANDISK 64 conectado')],
+        [0.8, () => plug('kin', 'KINGSTON 32', 'Marta', 22, 29)],
+        [0.8, say(`KINGSTON 32${t(' conectado')}`)],
+        [2.4, () => plug('san', 'SANDISK 64', 'Marta', 41, 59)],
+        [2.4, say(`SANDISK 64${t(' conectado')}`)],
         [4.8, hush],
       ],
     },
@@ -153,7 +274,7 @@
             s.targets = [];
             visit('08:12 a. m.', 'KINGSTON 32', 'Marta', 10, 20);
             visit('08:12 a. m.', 'SANDISK 64', 'Marta', 10, 20);
-            plug('hp', 'HP 128', 'Yoel', 73);
+            plug('hp', 'HP 128', 'Yoel', 73, 117);
           },
         ],
         [0.8, aim('[data-k=hp] .name')],
@@ -185,15 +306,15 @@
             find('hp').done = 0;
             find('hp').state = 'copy';
             charge('hp');
-            plug('ada', 'ADATA 16', 'Pedro', 9);
+            plug('ada', 'ADATA 16', 'Pedro', 9, 14);
             copy('ada', 'El faro azul', 1, 1, 12);
             charge('ada');
           },
         ],
         [1.8, () => (find('ada').state = 'off')],
-        [1.8, say('ADATA 16 desconectado')],
+        [1.8, say(`ADATA 16${t(' desconectado')}`)],
         [4.6, () => (find('ada').state = 'copy')],
-        [4.6, say('ADATA 16 conectado')],
+        [4.6, say(`ADATA 16${t(' conectado')}`)],
         [7, hush],
       ],
     },
@@ -225,7 +346,7 @@
           () => {
             unplug('ada');
             visit('10:25 a. m.', 'ADATA 16', 'Pedro', 9, 18);
-            plug('lex', 'LEXAR 32', 'Carmen', 12);
+            plug('lex', 'LEXAR 32', 'Carmen', 12, 29);
             s.jobs = ['Verano claro', 'Doble fondo', 'Arena viva'].map((name) => ({ name, done: 0 }));
           },
         ],
@@ -248,7 +369,7 @@
             unplug('lex');
             visit('02:10 p. m.', 'LEXAR 32', 'Carmen', 3, 6);
             s.aim = undefined;
-            plug('tos', 'TOSHIBA 16', '', 9);
+            plug('tos', 'TOSHIBA 16', '', 9, 14);
           },
         ],
         [2, () => Object.assign(find('tos'), { outside: 0 })],
@@ -278,8 +399,9 @@
     {
       lasts: 7,
       beats: [
-        [0, () => Object.assign(s, { section: 'home', user: 'Rosa' })],
-        [1.5, aim('.card-money')],
+        [0, () => Object.assign(s, { section: 'home', user: 'Rosa', welcome: 'Rosa', aim: undefined })],
+        [1.6, () => (s.welcome = undefined)],
+        [2, aim('.card-money')],
       ],
     },
     {
@@ -317,6 +439,9 @@
       <span class="down">${icon('server')}</span>${icon('cog')}</nav>`;
   }
 
+  /** La hora del paso, la misma que se lee debajo. */
+  const clock = () => notes[step].querySelector('time').textContent;
+
   function foot() {
     const live = s.targets.filter(({ state }) => state === 'copy');
     const total = live.reduce((sum, one) => sum + one.total, 0);
@@ -324,8 +449,9 @@
     const queue = s.jobs.filter((job) => job.done < 1).length;
     return `<footer>${icon('copy')}<b>${live.length}</b>
       ${live.length > 0 ? `<span class="fill" style="--at:${(done / total) * 100}%"><i>${live.length * 41} MB/s</i><i>${size(done)}/${size(total)}</i></span>` : ''}
-      ${icon('clapperboard')}<b>${queue}</b><span class="end">${icon('memory-stick')}</span><span class="fill ram" style="--at:${live.length > 0 ? 38 : 6}%"><i>${live.length > 0 ? 310 : 48} MB/1 GB</i></span>
-      ${icon('wallet')}<strong class="till">${money(s.cash)}</strong></footer>`;
+      ${icon('clapperboard')}<b>${queue}</b>${icon('hourglass')}
+      <span class="end">${icon('cog')}</span><span>412 MB</span>${icon('memory-stick')}<span class="fill ram" style="--at:${live.length > 0 ? 38 : 6}%"><i>${live.length > 0 ? 310 : 48} MB/1 GB</i></span>
+      ${icon('wallet')}<strong class="till">${money(s.cash)}</strong>${icon('pin', 'off')}<span>${clock()}</span></footer>`;
   }
 
   const COLORS = { idle: 'off', copy: 'copy', done: 'done', off: 'off' };
@@ -334,28 +460,36 @@
   function dueOf(target) {
     const due = priceOf(target) - target.paid;
     if (target.total === 0) {
-      return '';
+      return `<div class="price"><b>${money(0)}</b><small>${t('Nada todavía')}</small></div>`;
     }
 
     const [tone, text] =
-      due > 0 ? [target.state === 'done' ? 'pause' : 'error', 'Por cobrar'] : due < 0 ? ['pause', `${money(-due)} a devolver`] : ['done', 'Cobrado'];
+      due > 0
+        ? [target.state === 'done' ? 'pause' : 'error', t('Por cobrar')]
+        : due < 0
+          ? ['pause', `${money(-due)}${t(' a devolver')}`]
+          : ['done', t('Cobrado')];
     return `<div class="price"><b>${money(priceOf(target))}</b><small class="${tone}">${text}</small></div>`;
   }
 
   function row(target) {
-    const { id, name, client, free, state, done, total, season, first, title, outside } = target;
-    const at = total > 0 ? (done / total) * 100 : 0;
+    const { id, name, client, free, room, state, done, total, season, first, title, outside = 0 } = target;
+    const isIdle = total === 0;
+    const at = isIdle ? (1 - free / room) * 100 : (done / total) * 100;
     const now = Math.min(total, Math.floor(done) + 1);
     const current = season > 0 ? `${title} ${season}x${String(first + now - 1).padStart(2, '0')}.mkv` : `${s.jobs[now - 1]?.name}.mp4`;
-    const more = { idle: 'Memoria · USB · exFAT', copy: current, done: 'Terminado', off: 'Desconectado: sigue solo al volver' }[state];
-    const part = total > 0 ? `<b>${size(done)}/${size(total)}</b> <b>${Math.floor(done)}/${total}</b> ` : '';
+    const more = { idle: 'exFAT', copy: current, done: t('Terminado'), off: t('Desconectado: sigue solo al volver') }[state];
+    const part = isIdle ? '' : `<span>${size(done)}/${size(total)}</span><span>${Math.floor(done)}/${total}</span>`;
+    const space = `${size(free / GB - total)}${state === 'copy' ? ' final' : t(' libres')}`;
+    const numbers = isIdle
+      ? `<small>${free} GB${t(' libres')}${t(' de ')}${room} GB</small>`
+      : `<small>${state === 'copy' ? '41 MB/s' : '—'}</small><small>${state === 'copy' ? left(total - done) : '—'}</small><b>${Math.floor(at)}%</b>`;
     return `<div class="row target ${s.picked.includes(id) ? 'picked' : ''} ${state === 'off' ? 'away' : ''}" data-k="${id}">
       ${icon('memory', COLORS[state])}
-      <div class="grow"><div class="name"><b>${name}</b>${client ? `<span class="who">${icon('user')}${client}</span>` : ''}<small>USB · exFAT · ${free} GB libres</small></div>
-      <small>${part}${outside === undefined ? more : `<span class="pause">${files(outside)} por fuera de la app</span>`}</small></div>
+      <div class="grow"><div class="name"><b>${name}</b>${isIdle ? '' : `<small>${space}</small>`}${client ? `<span class="who ${isIdle ? 'guess' : ''}">${icon('user')}${client}</span>` : ''}${isIdle ? '' : '<small>exFAT</small>'}</div>
+      <small>${part}${outside > 0 ? `<span class="pause">${files(outside)}${t(' por fuera de la app')}</span>` : `<span>${more}</span>`}</small></div>
       ${dueOf(target)}
-      <div class="pace"><div><small>${state === 'copy' ? '41 MB/s' : ''}</small><b>${total > 0 ? `${Math.floor(at)}%` : ''}</b></div>
-      <span class="bar ${COLORS[state]}" style="--at:${at}%"></span></div></div>`;
+      <div class="pace"><div>${numbers}</div><span class="bar ${isIdle ? 'used' : COLORS[state]}" style="--at:${at}%"></span></div></div>`;
   }
 
   function copyPage() {
@@ -364,26 +498,49 @@
     const readers = titles.map((title) => {
       const mine = live.filter((one) => one.title === title);
       const at = (mine[0].done / mine[0].total) * 100;
-      return `<div class="row" data-k="r-${title}">${icon('eye', 'done')}<div class="grow"><div class="name"><b>Catálogo</b><small>→ ${mine.length} ${mine.length === 1 ? 'destino' : 'destinos'}</small></div>
-        <small>${title}</small></div><div class="pace"><div><small>${mine.length * 41} MB/s</small><b>${Math.floor(at)}%</b></div><span class="bar done" style="--at:${at}%"></span></div></div>`;
+      return `<div class="row target" data-k="r-${title}">${icon('eye', 'done')}<div class="grow"><div class="name"><b>${t('Catálogo')}</b><span class="chip">×1</span><small>→ ${mine.length} ${mine.length === 1 ? t('destino') : t('destinos')}</small></div>
+        <small><span>${size(mine[0].done)}/${size(mine[0].total)}</span><span>${Math.floor(mine[0].done)}/${mine[0].total}</span></small></div><div class="pace"><div><small>${mine.length * 41} MB/s</small><b>${Math.floor(at)}%</b></div><span class="bar done" style="--at:${at}%"></span></div></div>`;
     });
-    const empty = `<div class="empty">${icon('memory')}<b>Conecta una memoria, un disco o un celular</b><small>Aparece aquí solo.</small></div>`;
-    return `<div class="tools"><span class="box">${icon('list')}<b>${s.targets.length}</b>${icon('chevron-down')}</span><span class="box">${icon('arrow-up-down')}Llegada${icon('chevron-down')}</span>
+    const empty = `<div class="empty">${icon('memory')}<b>${t('Conecta una memoria, un disco o un celular')}</b><small>${t('Aparece aquí solo.')}</small></div>`;
+    return `<div class="tools"><span class="box">${icon('list')}<b>${s.targets.length}</b>${icon('chevron-down')}</span><span class="box">${icon('arrow-up-down')}${t('Llegada')}${icon('arrow-up')}${icon('chevron-down')}</span>
       <span class="end">${icon('search')}</span>${icon('copy')}${icon('star')}${icon('file')}${icon('rows-3')}</div>
-      ${readers.length > 0 ? `<div class="head" data-k="hr">${icon('eye')}Lectores ${readers.length}</div>${readers.join('')}` : ''}
-      ${s.targets.length > 0 ? `<div class="head" data-k="ht">${icon('send')}Destinos ${s.targets.length}</div>${s.targets.map(row).join('')}` : empty}
-      <div class="bottom">${icon('pause')}${icon('chevron-up')}${icon('x', 'error')}${icon('copy-plus')}${icon('list-video')}${icon('arrow-left-right')}</div>`;
+      ${readers.length > 0 ? `<div class="head" data-k="hr">${icon('eye')}${t('Lectores')} ${readers.length}${icon('chevron-down')}</div>${readers.join('')}` : ''}
+      ${s.targets.length > 0 ? `<div class="head" data-k="ht">${icon('send')}${t('Destinos')} ${s.targets.length}</div>${s.targets.map(row).join('')}` : empty}
+      <div class="bottom">${icon('pause')}${icon('chevron-up')}${icon('x', 'error')}${icon('copy-plus')}${icon('list-video')}<span class="cut"></span>${icon('arrow-left-right')}${icon('users')}</div>`;
   }
 
   function convertPage() {
     const rows = s.jobs.map(({ name, done }, index) => {
       const isNow = s.isConverting && done < 1 && s.jobs.findIndex((job) => job.done < 1) === index;
-      const [tone, sign, text] = done === 1 ? ['done', 'check', 'Hecho'] : isNow ? ['copy', 'zap', '3,4×'] : ['queued', 'clock', 'En espera'];
-      return `<div class="row" data-k="${name}">${icon(sign, tone)}<div class="grow"><div class="name"><b>${name}.mp4</b><small>Cualquier televisor</small></div>
-        <small>4 GB → <b>1,6 GB</b> <span class="done">−60 %</span></small></div>
-        <div class="pace"><div><small class="${tone}">${text}</small><b>${done > 0 ? `${Math.floor(done * 100)}%` : ''}</b></div><span class="bar ${tone}" style="--at:${done * 100}%"></span></div></div>`;
+      const [tone, sign, text] =
+        done === 1
+          ? ['done', 'check', isEnglish ? '7 min 24 sec' : '7 min 24 s']
+          : isNow
+            ? ['copy', 'zap', t('3,4×')]
+            : ['queued', 'clock', t('En espera')];
+      return `<div class="row job" data-k="${name}">${icon(sign, tone)}<div class="grow"><div class="name"><b>${name}.mp4</b><small>${t('Cualquier televisor')}</small></div>
+        <small>4 GB → <b>${t('1,6 GB')}</b> <span class="done">−60 %</span></small></div>
+        <div class="pace"><div>${isNow ? `<small>${text}</small><small>${Math.ceil((1 - done) * 7)}:20</small>` : `<small class="${tone}">${text}</small>`}${tone === 'queued' ? '' : `<b>${Math.floor(done * 100)}%</b>`}</div>
+        ${tone === 'queued' ? '' : `<span class="bar ${tone}" style="--at:${done * 100}%"></span>`}</div></div>`;
     });
-    return `<div class="tools"><span class="tabs"><span>${icon('clapperboard')}Preparar</span><span class="on">${icon('list-video')}Cola</span></span></div>${rows.join('')}`;
+    const over = s.jobs.filter(({ done }) => done === 1).length;
+    const now = s.isConverting && over < s.jobs.length ? 1 : 0;
+    const counts = [
+      [t('Todos'), s.jobs.length],
+      [t('En proceso'), now],
+      [t('En espera'), s.jobs.length - over - now],
+      [t('Hechos'), over],
+    ];
+    const filters = counts
+      .filter(([, count]) => count > 0)
+      .map(([name, count], index) => `<span class="${index === 0 ? 'on' : ''}" data-k="${name}">${name}<small>${count}</small></span>`);
+    const buttons = ['chevron-up', 'undo-2', 'pause', 'play', 'rotate-ccw', 'x', 'trash'].map((name) => icon(name, 'faint'));
+    const saved = isEnglish ? `${over * 4} GB → ${(over * 1.6).toFixed(1)} GB` : `${over * 4} GB → ${(over * 1.6).toFixed(1).replace('.', ',')} GB`;
+    return `<div class="tools"><span class="tabs"><span>${icon('clapperboard')}${t('Preparar')}</span><span class="on">${icon('list-video')}${t('Cola')}<span class="chip">${s.jobs.length}</span></span></span>
+      <span class="end">${icon('file-down')}</span>${icon('file-up')}<span class="box">${icon('plus')}${t('Añadir')}${icon('chevron-down')}</span></div>
+      <div class="tools low"><span class="filters">${filters.join('')}</span><span class="end"></span>${buttons.join('')}${icon('rows-3')}</div>
+      <div class="head"><span>${t('Fichero')}</span><span class="end">${t('Estado')}</span></div>${rows.join('')}
+      <div class="bottom">${icon('pause')}${icon('x', 'error')}<span class="cut"></span><small>${t('A la vez')}</small>${icon('minus')}<b>1</b>${icon('plus')}<small class="end">${over > 0 ? `${over}${t(over === 1 ? ' hecho' : ' hechos')} · ${saved}` : ''}</small>${icon('list-x', 'error')}</div>`;
   }
 
   /** Lo cobrado en cada hora, y lo de siempre. */
@@ -400,38 +557,87 @@
   ];
 
   function homePage() {
+    const collected = isEnglish ? 'Collected' : 'Cobrado';
     const card = (name, sign, value, note, tone = '') =>
-      `<div class="stat ${name === 'Cobrado' ? 'card-money' : ''}"><small>${name}${icon(sign)}</small><b>${value}</b><small class="${tone}">${note}</small></div>`;
+      `<div class="stat ${sign === 'circle-dollar-sign' ? 'card-money' : ''}"><small>${name}${icon(sign)}</small><b>${value}</b><small class="${tone}">${note}</small></div>`;
+    const panel = (name, body, note = '') => `<div class="panel"><div class="top-line"><b>${name}</b>${note}</div>${body}</div>`;
     const last = s.visits
-      .slice(0, 4)
+      .slice(0, 5)
       .map(
         ({ name, client, count, outside, time }) =>
-          `<div>${icon('memory')}<b>${name}</b>${client}<span class="end">${size(count + outside)}</span><small>${time}</small></div>`,
+          `<div>${icon('memory')}<span>${name}</span>${client}<span class="end">${size(count + outside)}</span><small>${t('29 dic')}, ${hour(time)}</small></div>`,
       );
-    return `<div class="home"><h3>Buenas tardes, Rosa</h3>
-      <div class="stats">${card('Cobrado', 'circle-dollar-sign', money(s.cash), '12 % más que otros días', 'done')}${card('Dispositivos', 'users', '6', 'Como siempre a esta hora')}
-      ${card('Copiado', 'copy', '25 GB', '8 % más que otros días', 'done')}${card('Por cobrar', 'hand-coins', '$0,00', 'Todo cobrado')}</div>
-      <div class="two"><div class="panel"><b>Cobrado</b><div class="chart">${HOURS.map(([hour, now, usual]) => `<span><i style="height:${usual * 2.5}%"></i><i class="now" style="height:${now * 2.5}%"></i><small>${hour}</small></span>`).join('')}</div></div>
-      <div class="panel last"><b>Los últimos que pasaron</b>${last.join('')}</div></div></div>`;
+    const titles = [
+      ['Valle de sal', 2],
+      ['Norte', 1],
+      ['El faro azul', 1],
+      ['Verano claro', 1],
+    ].map(([name, count]) => `<div class="rank" style="--at:${count * 50}%">${name}<b>${count}${t(count === 1 ? ' visita' : ' visitas')}</b></div>`);
+    const bars = HOURS.map(
+      ([name, now, usual]) =>
+        `<span><i style="height:${usual * 2.5}%"></i><i class="now" style="height:${now * 2.5}%"></i><small>${hour(name)}</small></span>`,
+    );
+    const days = `<span class="filters"><span class="on">${t('Hoy')}</span><span>${t('14 días')}</span></span>`;
+    return `<div class="home"><div><h3>${t('Buenas tardes, Rosa')}</h3><small>${t('Martes, 29 de diciembre')}</small></div>
+      <div class="stats">${card(collected, 'circle-dollar-sign', money(s.cash), t('12 % más que otros días'), 'done')}${card(t('Visitas'), 'users', '6', t('Como siempre a esta hora'))}
+      ${card(t('Copiado'), 'copy', '25 GB', t('8 % más que otros días'), 'done')}${card(isEnglish ? 'To collect' : 'Por cobrar', 'hand-coins', money(0), t('Nadie debe nada'))}</div>
+      <div class="two"><div>${panel(collected, `<div class="chart">${bars.join('')}</div><div class="legend"><i class="now"></i>${t('Hoy')}<i></i>${t('Lo normal')}</div>`, days)}
+      ${panel(t('Los últimos que pasaron'), `<div class="last">${last.join('')}</div>`)}</div>
+      <div>${panel(t('Pide atención'), `<small>${t('Nada pendiente')}</small>`)}${panel(t('Ahora'), `<div class="idle"><small>${t('No se está copiando nada')}</small><span class="box">${icon('copy')}${t('Copiar')}</span></div>`)}
+      ${panel(t('Lo más pedido'), titles.join(''), `<small>${t('Hoy')}</small>`)}</div></div></div>`;
   }
 
   function statsPage() {
     const rows = s.visits.map(
       ({ time, name, client, count, paid, outside }) => `<div class="row visit">
-      <small>${time}</small>${icon('memory')}<span class="grow"><b>${name}</b> ${client}${outside > 0 ? ` <span class="outside pause">${outside} copiados por fuera de la app</span>` : ''}</span>
+      <small>${hour(time)}</small>${icon('memory')}<span class="grow"><b>${name}</b> ${client}${outside > 0 ? ` <span class="outside pause">${outside}${t(' copiados por fuera de la app')}</span>` : ''}</span>
       <span>${count + outside}</span><span>${size(count + outside)}</span><b>${paid > 0 ? money(paid) : '—'}</b></div>`,
     );
-    return `<div class="tools"><span class="tabs"><span>${icon('chart-column')}Resumen</span><span class="on">${icon('users')}Visitas</span><span>${icon('memory')}Dispositivos</span><span>${icon('contact-round')}Clientes</span></span></div>
-      <div class="row visit top"><small>Cuándo</small><span class="grow">Dispositivo</span><span>Ficheros</span><span>Tamaño</span><span>Cobrado</span></div>${rows.join('')}`;
+    return `<div class="tools"><span class="tabs"><span>${icon('chart-column')}${t('Resumen')}</span><span class="on">${icon('users')}${t('Visitas')}</span><span>${icon('memory')}${t('Dispositivos')}</span><span>${icon('contact-round')}${t('Clientes')}</span>
+      <span>${icon('clapperboard')}${t('Convertido')}</span><span>${icon('scale')}${t('Comparar')}</span><span>${icon('history')}${t('Registro')}</span></span></div>
+      <div class="tools low">${icon('chevron-left')}<span class="box">${icon('calendar-days')}${t('Hoy')}${icon('chevron-down')}</span>${icon('chevron-right')}<small>${t('Mar, 29 dic 2026')}</small>
+      <span class="filters end"><span class="on">${icon('copy')}${t('Copiado')}<small>${s.visits.length}</small></span><span>${icon('trash')}${t('Borrados')}<small>0</small></span></span>${icon('search')}${icon('download')}<span class="box">${icon('list-filter')}${t('Filtros')}</span></div>
+      <div class="row visit top"><small>${t('Cuándo')}</small><span class="grow">${t('Dispositivo')}</span><span>${t('Ficheros')}</span><span>${t('Tamaño')}</span><span>${isEnglish ? 'Paid' : 'Cobrado'}</span></div>${rows.join('')}`;
+  }
+
+  /** El fondo de la entrada: las piezas de la marca (sitio, tamaño y cuánto color), flotando. */
+  const WALL = [
+    [-6, -20, 46, 30],
+    [38, 4, 58, 18],
+    [72, -28, 40, 34],
+    [4, 52, 44, 21],
+    [66, 58, 50, 28],
+  ].map(
+    ([x, y, width, level], piece) =>
+      `<i style="left:${x}%;top:${y}%;width:${width}%;--level:${level}%;--every:${11 + piece * 2}s;--piece:${piece}"></i>`,
+  );
+  const wall = (turn) => `<div class="wall"><div style="--turn:${turn}">${WALL.join('')}</div></div>`;
+
+  /** Las pantallas de entrar: arriba, el negocio y lo que se está haciendo; en medio, lo que se pide. */
+  function accessPage(title, text, body, turn) {
+    const live = s.targets.filter(({ state }) => state === 'copy').length;
+    const queue = s.jobs.filter(({ done }) => done < 1).length;
+    return `<div class="access">${wall(turn)}<div class="business">${mark}<b>Copias Luz</b><span class="end">${icon('copy')}<b>${live}</b>${icon('clapperboard')}<b>${queue}</b></span></div>
+      <div class="asks"><h3 data-k="${title}">${title}</h3>${text ? `<p>${text}</p>` : ''}${body}</div>
+      <span class="engine">${icon('github')}Xpress Engine<small>${t('código abierto')}</small>${icon('arrow-up-right')}</span></div>`;
   }
 
   function loginPage() {
-    const one = (name) =>
-      `<span class="one ${s.chosen ? (name === 'Luis' ? 'on' : 'dim') : ''}" data-k="${name.slice(0, 2).toUpperCase()}"><span class="face">${name.slice(0, 2).toUpperCase()}</span>${name}</span>`;
-    return `<div class="login"><div class="brand-side">${mark}<b>Copias Luz</b><small>Xpress Suite</small></div>
-      <div class="who-side"><h3>${s.chosen ? 'Hola, Luis' : '¿Quién eres?'}</h3><div class="faces">${one('Rosa')}${one('Luis')}</div>
-      <div class="pass">${s.chosen ? `<span class="field">${'•'.repeat(s.typed) || '<small>Contraseña</small>'}</span><span class="enter">${icon('arrow-right')}</span>` : ''}</div></div></div>`;
+    const one = (name, isAdmin) =>
+      `<span class="one ${s.chosen && !isAdmin ? 'on' : ''}" data-k="${name.slice(0, 2).toUpperCase()}"><span class="piece"><b>${name.slice(0, 2).toUpperCase()}</b></span><span class="name">${name}${isAdmin ? icon('shield-check') : ''}</span></span>`;
+    const pass = `<span class="field">${'•'.repeat(s.typed) || `<small>${t('Contraseña')}</small>`}</span><span class="enter">${icon('arrow-right')}</span>`;
+    const body = `<div class="people">${one('Rosa', true)}${one('Luis', false)}</div><div class="pass">${s.chosen ? pass : ''}</div>
+      <div class="now-is"><b>${clock()}</b>${t('Martes, 29 de diciembre')}</div>`;
+    return accessPage(t(s.chosen ? 'Hola, Luis' : '¿Quién eres?'), '', body, s.chosen ? 0.5 : 0);
   }
+
+  function shiftPage() {
+    const body = `<div class="shift-card"><span class="box">${t('Entrar solo a mirar')}</span><span class="yes open-shift">${t('Abrir turno')}</span></div>`;
+    return accessPage(t('¿Abrir tu turno?'), t('Lo que se copia y se cobra se apunta en el turno abierto.'), body, 0.5);
+  }
+
+  /** Al entrar: el saludo se deshace encima de la app. */
+  const welcome = () => (s.welcome ? `<div class="welcome">${wall(0.5)}${mark}<b>${isEnglish ? 'Hi' : 'Hola'}, ${s.welcome}</b></div>` : '');
 
   // ─── Lo que sale encima ───
 
@@ -442,32 +648,28 @@
     const due = priceOf(target) - target.paid;
     const isBack = due < 0;
     const cell = (name, value, tone = '') => `<span><small>${name}</small><b class="${tone}">${money(value)}</b></span>`;
-    const body = `<div class="cells">${cell('Precio', priceOf(target))}${cell('Cobrado', target.paid)}${cell(isBack ? 'Por devolver' : 'Por cobrar', Math.abs(due), 'pause')}</div><span class="field">$ <b>${Math.abs(due)}</b></span>`;
-    const text = `${files(target.total)} · ${size(target.total)}${isBack ? ' · salieron 3 ya cobrados' : ''}`;
-    return sheet(`${icon('memory')}${target.name}`, text, body, isBack ? 'Devolver' : 'Cobrar', icon('banknote'));
+    const body = `<div class="cells">${cell(t('Precio'), priceOf(target))}${cell(t('Cobrado'), target.paid)}${cell(t(isBack ? 'Por devolver' : 'Por cobrar'), Math.abs(due), 'pause')}</div><span class="field">$ <b>${Math.abs(due)}</b></span>`;
+    const text = `${files(target.total)} · ${size(target.total)}${isBack ? t(' · salieron 3 ya cobrados') : ''}`;
+    return sheet(`${icon('memory')}${target.name}`, text, body, t(isBack ? 'Devolver' : 'Cobrar'), icon('banknote'));
   }
 
   function goOn() {
     const count = s.by === 'Capítulos' ? 3 : Number(s.amount) / PER_FILE;
     const last = String(4 + count).padStart(2, '0');
     const tabs = ['Capítulos', 'GB', 'Dinero', 'Todos', 'Lo que quepa']
-      .map((name) => `<span data-k="${name}" class="${name === s.by ? 'on' : ''}">${name}</span>`)
+      .map((name) => `<span data-k="${name}" class="${name === s.by ? 'on' : ''}">${t(name)}</span>`)
       .join('');
-    return `<div class="veil"><div class="sheet wide"><h4>Continuar</h4><p>Lo que sigue de cada cosa que se llevó por capítulos, buscado en tus discos.</p>
+    return `<div class="veil"><div class="sheet wide"><h4>${t('Continuar')}</h4><p>${t('Lo que sigue de cada cosa que se llevó por capítulos, buscado en tus discos.')}</p>
       <div class="by"><span class="tabs">${tabs}</span><span class="field small">${s.by === 'Dinero' ? '$ ' : ''}<b>${s.amount}</b></span></div>
-      <div class="line">${icon('check', 'tick')}<div class="grow"><b>Norte</b> <small>va por 2x04</small><br />${count > 0 ? `2x05 → 2x${last}` : '—'} <small>Catálogo</small></div><small>${size(count)}</small></div>
-      <div class="end-line"><small>${count} capítulos · ${size(count)}</small><b>${money(count * PER_FILE)}</b><span class="yes">Copiar</span></div></div></div>`;
+      <div class="line">${icon('check', 'tick')}<div class="grow"><b>Norte</b> <small>${t('va por ')}2x04</small><br />${count > 0 ? `2x05 → 2x${last}` : '—'} <small>${t('Catálogo')}</small></div><small>${size(count)}</small></div>
+      <div class="end-line"><small>${count}${t(' capítulos')} · ${size(count)}</small><b>${money(count * PER_FILE)}</b><span class="yes">${t('Copiar')}</span></div></div></div>`;
   }
 
   function over() {
-    if (s.dialog === 'shift') {
-      return sheet('¿Abrir tu turno?', 'Lo que se copia y se cobra se apunta en el turno abierto.', '', 'Abrir turno');
-    }
-
     if (s.dialog === 'close') {
-      const result = Number(s.counted) === s.cash ? `<span class="done">${icon('check')}Cuadra</span>` : '<span>&nbsp;</span>';
-      const body = `<div class="pair"><span>Debería haber</span><b>${money(s.cash)}</b></div><span class="field">$ <b>${s.counted}</b></span>${result}`;
-      return sheet('Cerrar el turno', 'Cuenta el efectivo de la caja y escribe cuánto hay.', body, 'Cerrar turno');
+      const result = Number(s.counted) === s.cash ? `<span class="done">${icon('check')}${t('Cuadra')}</span>` : '<span>&nbsp;</span>';
+      const body = `<div class="pair"><span>${t('Debería haber')}</span><b>${money(s.cash)}</b></div><span class="field">$ <b>${s.counted}</b></span>${result}`;
+      return sheet(t('Cerrar el turno'), t('Cuenta el efectivo de la caja y escribe cuánto hay.'), body, t('Cerrar turno'));
     }
 
     return s.dialog === 'continue' ? goOn() : s.dialog ? account(find(s.dialog)) : '';
@@ -475,19 +677,20 @@
 
   function menu() {
     if (s.menu === 'user') {
-      return `<div class="menu" style="left:64px;top:44px"><span>${icon('key-round')}Cambiar mi contraseña</span><span class="on">${icon('wallet')}Cerrar mi turno</span></div>`;
+      return `<div class="menu" style="left:64px;top:44px"><span>${icon('key-round')}${t('Cambiar mi contraseña')}</span><span class="on">${icon('wallet')}${t('Cerrar mi turno')}</span></div>`;
     }
 
     return s.menu
-      ? `<div class="menu" style="left:300px;top:128px"><span>${icon('pause')}Pausar</span><span>${icon('copy-plus')}Clonar la lista de…</span><span class="on">${icon('list-video')}Continuar…</span><span>${icon('user')}Cliente…</span><span>${icon('circle-dollar-sign')}Cobrar…</span><span>${icon('eye')}Ver por dentro</span></div>`
+      ? `<div class="menu" style="left:300px;top:128px"><span>${icon('pause')}${t('Pausar')}</span><span>${icon('copy-plus')}${t('Clonar la lista de')}</span><span class="on">${icon('list-video')}${t('Continuar')}</span><span>${icon('user')}${t('Cliente')}</span><span>${icon('circle-dollar-sign')}${t('Cobrar')}</span><span>${icon('eye')}${t('Ver por dentro')}</span></div>`
       : '';
   }
 
+  const ACCESS = { login: loginPage, shift: shiftPage };
   const PAGES = { copy: copyPage, convert: convertPage, home: homePage, stats: statsPage };
 
   const view = () =>
-    `${s.section === 'login' ? loginPage() : `${rail()}<main data-k="${s.section}">${PAGES[s.section]()}</main>${foot()}`}
-    <span class="edge"></span>${menu()}${over()}${s.toast ? `<div class="note" data-k="${s.toast}">${icon('memory')}${s.toast}</div>` : ''}`;
+    `${ACCESS[s.section] ? ACCESS[s.section]() : `${rail()}<main data-k="${s.section}">${PAGES[s.section]()}</main>${foot()}`}
+    <span class="edge"></span>${menu()}${over()}${welcome()}${s.toast ? `<div class="note" data-k="${s.toast}">${icon('memory')}${s.toast}</div>` : ''}`;
 
   // ─── Pintar: solo se toca lo que cambió, y así lo que entra se anima una vez ───
 
@@ -544,15 +747,14 @@
 
   day.innerHTML = `<div class="stage"><div class="app"><div class="screen"></div><div class="cursor">${icon('mouse-pointer-2')}<span class="carry"></span></div></div>
     <button type="button" class="big" aria-label="Ver el día">${icon('play')}</button></div>
-    <div class="controls"><button type="button" class="prev" aria-label="Paso anterior">${icon('skip-back')}</button><button type="button" class="toggle">${icon('play')}</button>
-    <button type="button" class="next-step" aria-label="Paso siguiente">${icon('skip-forward')}</button>
+    <div class="controls"><button type="button" class="prev" aria-label="${t('Paso anterior')}">${icon('skip-back')}</button><button type="button" class="toggle">${icon('play')}</button>
+    <button type="button" class="next-step" aria-label="${t('Paso siguiente')}">${icon('skip-forward')}</button>
     <div class="track">${notes.map((note) => `<button type="button" title="${note.querySelector('time').textContent} · ${note.querySelector('b').textContent}"><i></i></button>`).join('')}</div></div>`;
 
   const part = (name) => day.querySelector(name);
   const [stage, screen, cursor, carry, toggle, big] = ['.stage', '.screen', '.cursor', '.carry', '.toggle', '.big'].map(part);
   const track = [...day.querySelectorAll('.track button')];
 
-  let step = 0;
   let passed = 0;
   let isPlaying = false;
   let clicks = 0;
@@ -608,11 +810,12 @@
 
   function play(isOn) {
     isPlaying = isOn;
+    screen.classList.toggle('is-still', !isOn);
     isResting &&= !isOn;
     before = undefined;
     big.hidden = !isResting;
     toggle.innerHTML = icon(isOn ? 'pause' : 'play');
-    toggle.setAttribute('aria-label', isOn ? 'Pausar' : 'Seguir');
+    toggle.setAttribute('aria-label', t(isOn ? 'Pausar' : 'Seguir'));
     cancelAnimationFrame(waiting);
     if (isOn) {
       waiting = requestAnimationFrame(frame);
