@@ -2,6 +2,8 @@
 
 La app para tu negocio de copia: copiar a muchos dispositivos a la vez, convertir videos, cobrar, llevar la caja y los turnos, y saber qué se hizo en cada momento.
 
+**[Mírala trabajar](https://terranigma22.github.io/Xpress-Suite-Professional/)**: qué hace, cuánto cuesta y cómo se empieza.
+
 ## Descargar
 
 La última versión está en [Releases](https://github.com/terranigma22/Xpress-Suite-Professional/releases/latest).
@@ -19,7 +21,7 @@ En Fedora, si al abrir el archivo no lo deja instalar, hazlo en la terminal, des
 
 ## Manual
 
-[terranigma22.github.io/Xpress-Suite-Professional](https://terranigma22.github.io/Xpress-Suite-Professional/): cómo se instala y cómo se usa, paso a paso. Es el mismo que trae la app en Ayuda.
+[terranigma22.github.io/Xpress-Suite-Professional/manual](https://terranigma22.github.io/Xpress-Suite-Professional/manual/): cómo se instala y cómo se usa, paso a paso. Es el mismo que trae la app en Ayuda.
 
 ## Contacto
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- La marca (app/src/shared/components/Mark.tsx), en blanco sobre negro. -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#0a0a0a"/>
+  <g transform="translate(188 188) scale(27)" fill="none" stroke="#fff" stroke-width="0.8" stroke-linejoin="round">
+    <path transform="translate(0 -5.35)" d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"/>
+    <path transform="translate(5.35 0)" d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"/>
+    <path transform="translate(0 5.35)" d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"/>
+    <path transform="translate(-5.35 0)" d="M11.293 8.916a1 1 0 0 1 1.414 0l2.377 2.377a1 1 0 0 1 0 1.414l-2.377 2.377a1 1 0 0 1-1.414 0l-2.377-2.377a1 1 0 0 1 0-1.414z"/>
+  </g>
+</svg>
