@@ -2,6 +2,8 @@
 
 La app para tu negocio de copia: copiar a muchos dispositivos a la vez, convertir videos, cobrar, llevar la caja y los turnos, y saber qué se hizo en cada momento.
 
+[![Conecta. Copia. Cobra. Pulsa para ver la app trabajar](https://terranigma22.github.io/Xpress-Suite-Professional/share.png)](https://terranigma22.github.io/Xpress-Suite-Professional/)
+
 **[Mírala trabajar](https://terranigma22.github.io/Xpress-Suite-Professional/)**: qué hace, cuánto cuesta y cómo se empieza.
 
 ## Descargar
