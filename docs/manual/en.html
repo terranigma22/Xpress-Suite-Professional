@@ -1461,7 +1461,7 @@
               <br />
               A memory stick that comes back soon goes on with its session by itself. If it is for someone else, start a new one from here.
             </li>
-            <li><strong>Cancel what is left</strong>: what was copied stays; what is missing is not copied nor saved for another day.</li>
+            <li><strong>Cancel what is left</strong>: what was copied stays; what is missing is not copied nor saved for another day. What did not fit is cancelled too, and what failed is no longer copied on its own. What you send it afterwards is copied as usual.</li>
           </ul>
 
           <h2 id="copy-leer-una-fila">What each row says</h2>
@@ -1608,7 +1608,7 @@
               <strong>The power went out or the app was closed</strong>: when you open it you see “Unfinished copy”. You continue it, save it with a
               name for another day or discard it.
             </li>
-            <li><strong>No room</strong>: what did not fit stays in its list and goes in by itself as soon as there is space.</li>
+            <li><strong>No room</strong>: what did not fit stays in its list and goes in by itself as soon as there is space. If you would rather not have it wait, change it in <strong>Settings › Copy › What does not fit</strong>.</li>
           </ul>
           <div class="note note">
             <svg aria-hidden="true"><use href="#i-info" /></svg>
@@ -3882,8 +3882,13 @@
                 </td>
               </tr>
               <tr>
-                <td>What does not fit goes in by itself</td>
-                <td>It is copied as soon as there is room. Turned off, only by hand, from its work list</td>
+                <td>What does not fit</td>
+                <td>
+                  <strong>Goes in by itself</strong>: it waits in its list and is copied as soon as there is room. <strong>Waits in the list</strong>:
+                  until you send it. <strong>Stays out</strong>: it copies in order up to where it fits and the rest is discarded; it is not kept in
+                  the list nor copied later, even if you make room. A notice says how many files they were, and it stays in the Log. It applies from
+                  then on to every device, also the connected ones; what was already waiting in a list stays there
+                </td>
               </tr>
               <tr>
                 <td>Copy empty files</td>
