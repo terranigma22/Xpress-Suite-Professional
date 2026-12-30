@@ -10,8 +10,12 @@ La última versión está en [Releases](https://github.com/terranigma22/Xpress-S
 |---|---|
 | **Windows** 10 u 11, de 64 bits | `windows-x64-base.exe` |
 | **Mac** con chip de Apple (M1 o posterior) | `mac-arm64-base.pkg` |
+| **Ubuntu, Debian o Mint**, de 64 bits | `linux-x64-base.deb` |
+| **Fedora**, de 64 bits | `linux-x64-base.rpm` |
 
 Trae todo lo que hace falta, sin Internet. Cuando haya una versión nueva, la app te avisa y la baja por ti, en la sección Licencia; tus datos se quedan.
+
+En Fedora, si al abrir el archivo no lo deja instalar, hazlo en la terminal, desde la carpeta donde lo bajaste: `sudo dnf install ./Xpress-Suite-Pro-*-linux-x64-base.rpm`.
 
 ## Manual
 
