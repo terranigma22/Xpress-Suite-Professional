@@ -1783,7 +1783,7 @@
             <li>También vale copiar, cortar y pegar, como siempre, también desde el buscador. Lo copiado en un panel se pega en otro, o dentro de un dispositivo en Copiar.</li>
             <li>
               <strong>Cortar</strong> y <strong>Mover</strong> solo salen si el disco lo deja: tiene que tener las marcas «Mover» y «Borrar» en
-              Ajustes › Dispositivos. Da igual que esté visible o no. Si eliges cosas de varios discos, tienen que dejarlo todos.
+              Ajustes › Dispositivos. Da igual que reciba copias o no. Si eliges cosas de varios discos, tienen que dejarlo todos.
             </li>
             <li>De un celular se copia igual, pero no se mueve: <a href="#explorer-desde-un-celular">cómo va</a>.</li>
             <li>
@@ -1823,6 +1823,12 @@
           <p>También pregunta si dos de los que llevas a la vez se llaman igual, por ejemplo dos <code>foto.jpg</code> de carpetas distintas. Con <strong>Omitir</strong> llega el primero y con <strong>Reemplazar</strong>, el último. Al mover, el que no llega se queda donde estaba.</p>
           <h2 id="explorer-marcas">Las marcas de los ficheros</h2>
           <p>En los dispositivos de Copiar, cada fichero lleva su marca: <strong>visto</strong>, copiado en esta sesión; <strong>círculo</strong>, copiándose ahora; <strong>reloj</strong>, en cola. También se señala el que dio error y el que quedó a medias. Sin marca, ya estaba ahí o no lo copió la suite.</p>
+          <h2 id="explorer-colores">Ponerle color a una carpeta</h2>
+          <p>
+            Para reconocerla de un vistazo: clic derecho, <strong>Color</strong>, y eliges uno: <i class="dot" style="--c: #e5484d"></i>rojo, <i class="dot" style="--c: #f2811d"></i>naranja, <i class="dot" style="--c: #e6b400"></i>amarillo, <i class="dot" style="--c: #35a853"></i>verde, <i class="dot" style="--c: #3b8df0"></i>azul, <i class="dot" style="--c: #a259e6"></i>morado, <i class="dot" style="--c: #8a8f98"></i>gris. También a varias a la vez. Lo ven todos, y
+            «Sin color» se lo quita.
+          </p>
+          <p>El color es de esa carpeta en ese sitio: si la copias o la mueves a otro, allí sale sin color.</p>
           <h2 id="explorer-colocarlo-a-tu-gusto">Colocarlo a tu gusto</h2>
           <p>
             Uno, dos al lado, dos encima, tres o cuatro. Cada uno puede tener varias pestañas (<kbd>Ctrl</kbd> <kbd>T</kbd>) y se puede dejar vacío. El
@@ -2583,6 +2589,11 @@
             </table>
           </div>
 
+          <h3>Uno acabó en «ERROR»</h3>
+          <p>
+            Lo convertido dura menos que el original, casi siempre porque el original está cortado o dañado. Sale con error en la cola, pero se guarda
+            lo que había, con <strong>ERROR</strong> al final del nombre. Míralo: si te vale, quítale esa palabra; si no, busca otra copia del original.
+          </p>
           <h2 id="convert-tus-perfiles">Tus perfiles</h2>
           <p>
             Se hacen en <strong>Ajustes › Convertir</strong>, a partir de uno de los que trae la app. Los que trae y no uses, apágalos ahí mismo:
@@ -3541,8 +3552,12 @@
                 <th>Qué permite</th>
               </tr>
               <tr>
-                <td>Visible</td>
-                <td>Sale en Copiar y recibe copias.</td>
+                <td>Recibe copias</td>
+                <td>Sale en Copiar y se le copia. Sin marcar no sale ahí, pero sí en el Explorador, y se copia de él.</td>
+              </tr>
+              <tr>
+                <td>Sale en el Explorador</td>
+                <td>Se ve en el Explorador. Sin marcar no lo ve nadie ahí, ni al elegir una carpeta de esa PC desde otra, ni en el buscador.</td>
               </tr>
               <tr>
                 <td>Borrar</td>
@@ -3574,6 +3589,20 @@
             <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
             <p>Quita «Borrar» en los discos de tu catálogo: nadie podrá borrar ni mover nada de ellos, ni sin querer.</p>
           </div>
+          <h3>El disco del que copias a los demás</h3>
+          <p>
+            Quítale «Recibe copias». Deja de salir en Copiar, así nadie le copia por error, y sigue en el Explorador para llevar de él a las memorias.
+          </p>
+          <ul>
+            <li><strong>Meterle algo</strong> Solo puede el administrador, desde el Explorador, y no se cobra. Si lo intenta un trabajador, un aviso le dice por qué no puede.</li>
+            <li><strong>Convertir</strong> Puede seguir guardando ahí lo convertido. También se pueden crear carpetas y cambiar nombres.</li>
+            <li><strong>El disco del sistema</strong> Viene así: sale en el Explorador y no recibe copias.</li>
+          </ul>
+          <h3>Un disco que nadie tiene que ver</h3>
+          <p>
+            Quítale también «Sale en el Explorador». Al hacerlo sale del buscador, con las carpetas suyas que tuvieras en él. Si lo vuelves a marcar,
+            marca otra vez «Buscar en él». Si recibe copias, sigue en Copiar.
+          </p>
           <p>Aquí mismo se añaden las <strong>carpetas de red</strong>: otro equipo o un NAS, como un destino más.</p>
 
           <h2 id="settings-indexado">General › Indexado</h2>
@@ -4422,7 +4451,7 @@
           <h2 id="faq-copiar">Copiar</h2>
           <details>
             <summary>Conecto una memoria y no sale</summary>
-            <p>Mira primero si la ve tu sistema. Si la ve, en Ajustes › Dispositivos comprueba que esté marcada como Visible.</p>
+            <p>Mira primero si la ve tu sistema. Si la ve, en Ajustes › Dispositivos comprueba que tenga marcado «Recibe copias».</p>
           </details>
           <details>
             <summary>Dice que se copia a 3 dispositivos a la vez</summary>

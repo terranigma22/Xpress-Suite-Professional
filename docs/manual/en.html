@@ -1893,7 +1893,7 @@
             </li>
             <li>
               <strong>Cut</strong> and <strong>Move</strong> only show if the disk allows it: it must have the “Move” and “Delete” marks in Settings ›
-              Devices. It does not matter whether it is visible. If you select things from several disks, all of them must allow it.
+              Devices. It does not matter whether it receives copies. If you select things from several disks, all of them must allow it.
             </li>
             <li>You can copy from a phone in the same way, but not move: <a href="#explorer-desde-un-celular">how it works</a>.</li>
             <li>
@@ -1945,6 +1945,12 @@
             <strong>clock</strong>, queued. The one that gave an error and the one left halfway are marked too. With no mark, it was already there or
             the suite did not copy it.
           </p>
+          <h2 id="explorer-colores">Give a folder a color</h2>
+          <p>
+            To recognize it at a glance: right-click, <strong>Color</strong>, and choose one: <i class="dot" style="--c: #e5484d"></i>red, <i class="dot" style="--c: #f2811d"></i>orange, <i class="dot" style="--c: #e6b400"></i>yellow, <i class="dot" style="--c: #35a853"></i>green, <i class="dot" style="--c: #3b8df0"></i>blue, <i class="dot" style="--c: #a259e6"></i>purple, <i class="dot" style="--c: #8a8f98"></i>gray. Several at once too. Everyone sees it, and
+            “No color” takes it away.
+          </p>
+          <p>The color belongs to that folder in that place: if you copy or move it somewhere else, it has no color there.</p>
           <h2 id="explorer-colocarlo-a-tu-gusto">Lay it out your way</h2>
           <p>
             One, two side by side, two stacked, three or four. Each one can have several tabs (<kbd>Ctrl</kbd> <kbd>T</kbd>) and can be left empty.
@@ -2740,6 +2746,12 @@
             </table>
           </div>
 
+          <h3>One ended in “ERROR”</h3>
+          <p>
+            What was converted is shorter than the original, almost always because the original is cut off or damaged. It shows an error in the queue,
+            but what there was is saved, with <strong>ERROR</strong> at the end of its name. Watch it: if it is good enough, remove that word; if not,
+            find another copy of the original.
+          </p>
           <h2 id="convert-tus-perfiles">Your profiles</h2>
           <p>
             They are made in <strong>Settings › Convert</strong>, starting from one of those the app brings. The ones it brings and you do not use can
@@ -3811,8 +3823,12 @@
                 <th>What it allows</th>
               </tr>
               <tr>
-                <td>Visible</td>
-                <td>It shows up in Copy and receives copies.</td>
+                <td>Receives copies</td>
+                <td>It shows up in Copy and gets copied to. Unmarked it is not there, but it is in the Explorer, and you copy from it.</td>
+              </tr>
+              <tr>
+                <td>Shows in the Explorer</td>
+                <td>It is seen in the Explorer. Unmarked nobody sees it there, nor when choosing a folder of that PC from another one, nor in the search.</td>
               </tr>
               <tr>
                 <td>Delete</td>
@@ -3844,6 +3860,21 @@
             <svg aria-hidden="true"><use href="#i-lightbulb" /></svg>
             <p>Turn off “Delete” on your catalog disks: nobody will be able to delete or move anything from them, not even by mistake.</p>
           </div>
+          <h3>The disk you copy from to everyone else</h3>
+          <p>
+            Turn off “Receives copies” on it. It leaves Copy, so nobody copies to it by mistake, and stays in the Explorer to take things from it to the
+            memory sticks.
+          </p>
+          <ul>
+            <li><strong>Putting something on it</strong> Only the administrator can, from the Explorer, and it is not charged. If a worker tries, a notice says why they cannot.</li>
+            <li><strong>Convert</strong> It can still save what it converts there. Folders can also be created and names changed.</li>
+            <li><strong>The system disk</strong> It comes like this: it is in the Explorer and does not receive copies.</li>
+          </ul>
+          <h3>A disk nobody has to see</h3>
+          <p>
+            Turn off “Shows in the Explorer” too. That takes it out of the search, with any folders of it you had there. If you mark it again, mark
+            “Search in it” again. If it receives copies, it stays in Copy.
+          </p>
           <p>Here you also add <strong>network folders</strong>: another computer or a NAS, as one more target.</p>
 
           <h2 id="settings-indexado">General › Indexing</h2>
@@ -4725,7 +4756,7 @@
           <h2 id="faq-copiar">Copy</h2>
           <details>
             <summary>I plug in a memory stick and it does not show</summary>
-            <p>First check whether your system sees it. If it does, in Settings › Devices check that it is marked as Visible.</p>
+            <p>First check whether your system sees it. If it does, in Settings › Devices check that “Receives copies” is marked.</p>
           </details>
           <details>
             <summary>It says it copies to 3 devices at once</summary>
