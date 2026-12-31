@@ -1026,7 +1026,7 @@
           <h2 id="window-mas-grande-o-mas-pequeno">Bigger or smaller</h2>
           <p>
             <kbd>Ctrl</kbd> and <kbd>+</kbd> makes everything bigger, <kbd>Ctrl</kbd> and <kbd>-</kbd> makes it smaller and <kbd>Ctrl</kbd> and
-            <kbd>0</kbd> puts it back as it was. It is also in Settings › The app, with the nine color themes. Each user has their own.
+            <kbd>0</kbd> puts it back as it was. It is also in Settings › The app, with the thirteen color themes. Each user has their own.
           </p>
 
           <h2 id="window-trucos-que-valen-en-toda-la-app">Tricks that work across the app</h2>
@@ -2315,7 +2315,7 @@
           </ul>
           <p>If something is in several places it shows only once, and says in how many.</p>
           <p>
-            Clicking a result only selects it. To go to where it is, right-click and “Go to its folder”: it opens in another tab and the list stays as
+            Clicking a result only selects it. A double-click enters a folder and opens a file. To go to where it is, right-click and “Go to its folder”. Folders open in another tab and the list stays as
             it was.
           </p>
 
@@ -3624,6 +3624,7 @@
           <h2 id="computers-que-hace-falta">What you need</h2>
           <ul>
             <li>Both PCs on the same network. If they are in different places, you need a VPN joining them; link them with “By address…”.</li>
+            <li><strong>On Windows, the network of the PC to be controlled has to be Private.</strong> With a public network, Windows lets nobody in. Change it in Settings › Network &amp; internet › Properties of its Wi-Fi or Ethernet.</li>
             <li>The same version of Xpress on both. If not, Computers says which one the other has.</li>
             <li>Being an administrator on both. A worker cannot control another PC nor let others control theirs.</li>
             <li>To copy or convert, Xpress open on the other one. With the app closed you can only see cash, clients and statistics.</li>
@@ -3725,8 +3726,8 @@
                 <td>Someone has to open the app on that PC. As soon as they do, everything shows.</td>
               </tr>
               <tr>
-                <td>“Not responding”</td>
-                <td>It is off, on another network or no longer allows being controlled. Also check that its firewall lets port <code>5203</code> through; on Windows the installer opens it.</td>
+                <td>“Not responding”, or the other PC is not listed</td>
+                <td>Check in this order: that it is on and allows being controlled; that both are on the same network, and not on guest Wi-Fi; if it is Windows, that its network is Private; and, if it has another antivirus or firewall, that it lets port <code>5203</code> through (TCP and UDP). If it is still not listed, link it with “By address…”.</td>
               </tr>
               <tr>
                 <td>“The link was removed there”</td>
@@ -4276,7 +4277,8 @@
           <h2 id="page-si-el-movil-no-la-abre">If the phone does not open it</h2>
           <ul>
             <li>Check that it is on the same Wi-Fi, not on mobile data.</li>
-            <li>The computer's firewall has to let port <code>5202</code> through.</li>
+            <li>On Windows, the computer's network has to be Private: with a public one, it lets nobody in. Change it in Settings › Network &amp; internet › Properties of its Wi-Fi or Ethernet.</li>
+            <li>If the computer has another antivirus or firewall, it has to let port <code>5202</code> through.</li>
             <li>If several addresses show, try another: there is one for each of the computer's networks.</li>
           </ul>
         </div>

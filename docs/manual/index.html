@@ -1020,7 +1020,7 @@
           <h2 id="window-mas-grande-o-mas-pequeno">Más grande o más pequeño</h2>
           <p>
             <kbd>Ctrl</kbd> y <kbd>+</kbd> lo agranda todo, <kbd>Ctrl</kbd> y <kbd>-</kbd> lo achica y <kbd>Ctrl</kbd> y <kbd>0</kbd> lo deja como
-            estaba. También está en Ajustes › La app, con los nueve temas de color. Cada usuario tiene lo suyo.
+            estaba. También está en Ajustes › La app, con los trece temas de color. Cada usuario tiene lo suyo.
           </p>
 
           <h2 id="window-trucos-que-valen-en-toda-la-app">Trucos que valen en toda la app</h2>
@@ -2180,7 +2180,7 @@
           </ul>
           <p>Si algo está en varios sitios sale una sola vez, y dice en cuántos.</p>
           <p>
-            Pulsar un resultado solo lo elige. Para ir a donde está, clic derecho y «Ir a su carpeta»: se abre en otra pestaña y la lista se queda
+            Pulsar un resultado solo lo elige. Con doble clic se entra en una carpeta y se abre un fichero. Para ir a donde está, clic derecho y «Ir a su carpeta». Las carpetas se abren en otra pestaña y la lista se queda
             como estaba.
           </p>
 
@@ -3351,6 +3351,7 @@
           <h2 id="computers-que-hace-falta">Qué hace falta</h2>
           <ul>
             <li>Las dos PC en la misma red. Si están en sitios distintos, hace falta una VPN que las una; se enlazan con «Por dirección…».</li>
+            <li><strong>En Windows, la red de la PC que se va a controlar tiene que ser Privada.</strong> Con una red pública, Windows no deja entrar. Se cambia en Configuración › Red e Internet › Propiedades de su Wi-Fi o Ethernet.</li>
             <li>La misma versión de Xpress en las dos. Si no, Equipos dice cuál tiene la otra.</li>
             <li>Ser administrador en las dos. Un trabajador no puede controlar otra PC ni dejar que controlen la suya.</li>
             <li>Para copiar o convertir, Xpress abierto en la otra. Con la app cerrada solo se ven la caja, los clientes y las estadísticas.</li>
@@ -3452,8 +3453,8 @@
                 <td>Alguien tiene que abrir la app en esa PC. En cuanto la abra, sale todo.</td>
               </tr>
               <tr>
-                <td>«No responde»</td>
-                <td>Está apagada, en otra red o ya no permite el control. Mira también que su cortafuegos deje pasar el puerto <code>5203</code>; en Windows lo abre el instalador.</td>
+                <td>«No responde», o la otra PC no sale en la lista</td>
+                <td>Mira por orden: que esté encendida y permita el control; que las dos estén en la misma red, y no en la Wi-Fi de invitados; si es Windows, que su red sea Privada; y, si tiene otro antivirus o cortafuegos, que deje pasar el puerto <code>5203</code> (TCP y UDP). Si aun así no sale, enlázala con «Por dirección…».</td>
               </tr>
               <tr>
                 <td>«Allí quitaron el enlace»</td>
@@ -3962,7 +3963,8 @@
           <h2 id="page-si-el-movil-no-la-abre">Si el móvil no la abre</h2>
           <ul>
             <li>Mira que esté en la misma wifi, no con datos.</li>
-            <li>El cortafuegos del equipo tiene que dejar pasar el puerto <code>5202</code>.</li>
+            <li>En Windows, la red del equipo tiene que ser Privada: con una pública, no deja entrar. Se cambia en Configuración › Red e Internet › Propiedades de su Wi-Fi o Ethernet.</li>
+            <li>Si el equipo tiene otro antivirus o cortafuegos, tiene que dejar pasar el puerto <code>5202</code>.</li>
             <li>Si salen varias direcciones, prueba otra: hay una por cada red del equipo.</li>
           </ul>
         </div>
