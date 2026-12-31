@@ -426,6 +426,7 @@
     ['stats', 'chart-column'],
     ['watch', 'shield-alert', true],
     ['users', 'users', true],
+    ['computers', 'monitor-smartphone', true],
     ['settings', 'settings'],
     ['license', 'key-round'],
     ['help', 'circle-help'],
