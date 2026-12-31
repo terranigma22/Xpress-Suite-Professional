@@ -1957,8 +1957,13 @@
           <p>The color belongs to that folder in that place: if you copy or move it somewhere else, it has no color there.</p>
           <h2 id="explorer-colocarlo-a-tu-gusto">Lay it out your way</h2>
           <p>
-            One, two side by side, two stacked, three or four. Each one can have several tabs (<kbd>Ctrl</kbd> <kbd>T</kbd>) and can be left empty.
-            Drag the edge between two to give one more room.
+            One, two side by side, two stacked, three or four. Each one can be left empty. Drag the edge between two to give one more
+            room.
+          </p>
+          <p>
+            Its tabs are at the top, like in a browser, and each one has its own device and folder. The “+” opens another (<kbd>Ctrl</kbd>
+            <kbd>T</kbd>); the “x” or the middle mouse button closes it. If they do not fit,
+            an arrow appears on each side to move them, and <strong>⌄</strong> opens the list of all of them to go straight to one. The mouse wheel moves them too.
           </p>
           <ul>
             <li><strong>Swap</strong>: what is on one side goes to the other.</li>
@@ -3727,7 +3732,7 @@
               </tr>
               <tr>
                 <td>“Not responding”, or the other PC is not listed</td>
-                <td>Check in this order: that it is on and allows being controlled; that both are on the same network, and not on guest Wi-Fi; if it is Windows, that its network is Private; and, if it has another antivirus or firewall, that it lets port <code>5203</code> through (TCP and UDP). If it is still not listed, link it with “By address…”.</td>
+                <td>Check in this order: that it is on and allows being controlled; that both are on the same network, and not on guest Wi-Fi; if it is Windows, that its network is Private; and, if it has another antivirus or firewall, that it lets port <code>5203</code> through (TCP and UDP), or the one it has in <a href="#settings-puertos">Ports</a>. If it is still not listed, link it with “By address…”.</td>
               </tr>
               <tr>
                 <td>“The link was removed there”</td>
@@ -3776,8 +3781,24 @@
             <li><strong>Indexing</strong>: where the search looks and how much the explorer remembers.</li>
             <li><strong>Customer page</strong>: it has <a href="#page">its chapter</a>.</li>
             <li><strong>Owner's page</strong>: it has <a href="#boss">its chapter</a>.</li>
+            <li><strong>Ports</strong>: where phones and other PCs reach this computer. It is right below.</li>
             <li><strong>Telegram</strong>: it has <a href="#telegram">its chapter</a>.</li>
           </ul>
+
+          <h2 id="settings-puertos">General › Ports</h2>
+          <p>
+            Where phones (customer page and owner's page) and other PCs reach this computer. Leave them alone unless another program already uses one: then what you
+            turned on does not open, and a notice that leads here shows when you enter the app.
+          </p>
+          <ul>
+            <li><strong>Find a free one</strong>: the app chooses it and opens it.</li>
+            <li><strong>Change</strong>: you type the number. With the same one, it is tried again.</li>
+            <li><strong>Back to</strong> the usual one: shows when it is on another.</li>
+          </ul>
+          <p>
+            It is always tested first: if the new one cannot be opened, nothing changes. When the one for the pages changes, so do their address and QR code: if you
+            have it printed, print it again. Linked PCs find theirs by themselves, if they are on the same network.
+          </p>
 
           <h2 id="settings-factura">The invoice on the device</h2>
           <p>
@@ -4278,7 +4299,7 @@
           <ul>
             <li>Check that it is on the same Wi-Fi, not on mobile data.</li>
             <li>On Windows, the computer's network has to be Private: with a public one, it lets nobody in. Change it in Settings › Network &amp; internet › Properties of its Wi-Fi or Ethernet.</li>
-            <li>If the computer has another antivirus or firewall, it has to let port <code>5202</code> through.</li>
+            <li>If the computer has another antivirus or firewall, it has to let port <code>5202</code> through, or the one it has in <a href="#settings-puertos">Ports</a>.</li>
             <li>If several addresses show, try another: there is one for each of the computer's networks.</li>
           </ul>
         </div>

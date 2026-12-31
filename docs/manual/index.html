@@ -1832,8 +1832,13 @@
           <p>El color es de esa carpeta en ese sitio: si la copias o la mueves a otro, allí sale sin color.</p>
           <h2 id="explorer-colocarlo-a-tu-gusto">Colocarlo a tu gusto</h2>
           <p>
-            Uno, dos al lado, dos encima, tres o cuatro. Cada uno puede tener varias pestañas (<kbd>Ctrl</kbd> <kbd>T</kbd>) y se puede dejar vacío. El
-            borde entre dos se arrastra para dar más sitio a uno.
+            Uno, dos al lado, dos encima, tres o cuatro. Cada uno se puede dejar vacío. El borde entre dos se arrastra para dar
+            más sitio a uno.
+          </p>
+          <p>
+            Arriba lleva sus pestañas, como un navegador, y cada una tiene su propio dispositivo y su carpeta. El «+» abre otra (<kbd>Ctrl</kbd>
+            <kbd>T</kbd>); la «x» o el botón del medio del ratón la cierran. Si no caben, sale una
+            flecha a cada lado para moverlas, y con la <strong>⌄</strong> se abre la lista de todas para ir directo a una. La rueda del ratón también las mueve.
           </p>
           <ul>
             <li><strong>Intercambiar</strong>: lo de un lado pasa al otro.</li>
@@ -3454,7 +3459,7 @@
               </tr>
               <tr>
                 <td>«No responde», o la otra PC no sale en la lista</td>
-                <td>Mira por orden: que esté encendida y permita el control; que las dos estén en la misma red, y no en la Wi-Fi de invitados; si es Windows, que su red sea Privada; y, si tiene otro antivirus o cortafuegos, que deje pasar el puerto <code>5203</code> (TCP y UDP). Si aun así no sale, enlázala con «Por dirección…».</td>
+                <td>Mira por orden: que esté encendida y permita el control; que las dos estén en la misma red, y no en la Wi-Fi de invitados; si es Windows, que su red sea Privada; y, si tiene otro antivirus o cortafuegos, que deje pasar el puerto <code>5203</code> (TCP y UDP), o el que tenga en <a href="#settings-puertos">Puertos</a>. Si aun así no sale, enlázala con «Por dirección…».</td>
               </tr>
               <tr>
                 <td>«Allí quitaron el enlace»</td>
@@ -3501,8 +3506,24 @@
             <li><strong>Indexado</strong>: dónde busca el buscador y cuánto recuerda el explorador.</li>
             <li><strong>Página para clientes</strong>: tiene <a href="#page">su capítulo</a>.</li>
             <li><strong>Página del jefe</strong>: tiene <a href="#boss">su capítulo</a>.</li>
+            <li><strong>Puertos</strong>: por dónde entran los móviles y las otras PC. Está justo debajo.</li>
             <li><strong>Telegram</strong>: tiene <a href="#telegram">su capítulo</a>.</li>
           </ul>
+
+          <h2 id="settings-puertos">General › Puertos</h2>
+          <p>
+            Por dónde entran en este equipo los móviles (páginas de clientes y del jefe) y las otras PC. No hay que tocarlos, salvo que otro programa ya use
+            uno: entonces lo encendido no se abre, y al entrar en la app sale un aviso que lleva aquí.
+          </p>
+          <ul>
+            <li><strong>Buscar uno libre</strong>: lo elige la app y lo abre.</li>
+            <li><strong>Cambiar</strong>: escribes tú el número. Con el mismo, se vuelve a probar.</li>
+            <li><strong>Volver al</strong> de siempre: sale cuando está en otro.</li>
+          </ul>
+          <p>
+            Siempre se prueba antes: si el nuevo no se puede abrir, todo sigue como estaba. Al cambiar el de las páginas cambian su dirección y su código QR: si lo
+            tienes impreso, imprímelo otra vez. Las PC enlazadas encuentran el suyo solas, si están en la misma red.
+          </p>
 
           <h2 id="settings-factura">La factura en el dispositivo</h2>
           <p>
@@ -3964,7 +3985,7 @@
           <ul>
             <li>Mira que esté en la misma wifi, no con datos.</li>
             <li>En Windows, la red del equipo tiene que ser Privada: con una pública, no deja entrar. Se cambia en Configuración › Red e Internet › Propiedades de su Wi-Fi o Ethernet.</li>
-            <li>Si el equipo tiene otro antivirus o cortafuegos, tiene que dejar pasar el puerto <code>5202</code>.</li>
+            <li>Si el equipo tiene otro antivirus o cortafuegos, tiene que dejar pasar el puerto <code>5202</code>, o el que tenga en <a href="#settings-puertos">Puertos</a>.</li>
             <li>Si salen varias direcciones, prueba otra: hay una por cada red del equipo.</li>
           </ul>
         </div>
